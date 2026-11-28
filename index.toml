@@ -1723,11 +1723,6 @@ file = "mods/bedrock-bridging-0.2.jar"
 hash = "cdb2cb4fc6a0d250f56e0ba30099a7741ce891b22d205e85729f6a55fe49105d"
 
 [[files]]
-file = "mods/bedrockoid.pw.toml"
-hash = "6d9b847449ce68422dcc705e2f06c23c5b32bc230cf8b64a6ce4b2b24da59b1e"
-metafile = true
-
-[[files]]
 file = "mods/bellsandwhistles.pw.toml"
 hash = "84fd12a30b0fecc1df5c03b6ec1bcbd6263211e65e17f24075a54773af6bfaff"
 metafile = true
