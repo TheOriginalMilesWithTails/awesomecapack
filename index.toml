@@ -2462,11 +2462,6 @@ hash = "868ea5ff4c616d964ddedd3a87a5449f05cce45d7294e63bb42be1e41e9d6100"
 metafile = true
 
 [[files]]
-file = "mods/superb-warfare.pw.toml"
-hash = "5a7a9260a65bef508f8396af9a580f7527442f067dbfc10ecdf2f2bb74f8b5c8"
-metafile = true
-
-[[files]]
 file = "mods/supplementaries.pw.toml"
 hash = "27de993750a4553ecc08b62f88f79ac476f11d934167ce74ca1201a0c87bbf23"
 metafile = true
