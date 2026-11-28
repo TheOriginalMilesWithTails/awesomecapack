@@ -2507,9 +2507,8 @@ hash = "3ca3acc3ab48292b58eadc3b3cc046f6c58f50380ce55c64ec8f34116338d13f"
 metafile = true
 
 [[files]]
-file = "mods/veil-lib.pw.toml"
-hash = "40de00f6ea9aaf794eab1d5008d42926c5666f729f03afb16e7aba17aed54ddd"
-metafile = true
+file = "mods/veil-neoforge-1.21.1-4.5.2.jar"
+hash = "7894aaa9882e2c591da7f3045e542734e3a5f108a82625de31702557a3fb8b49"
 
 [[files]]
 file = "mods/visual-workbench.pw.toml"
