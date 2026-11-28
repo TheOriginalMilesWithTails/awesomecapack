@@ -19,30 +19,36 @@
 	# Range: 32 ~ 640
 	trench_length = 240
 	#Width of the trench where it meets the crater, in blocks (it starts narrower).
-	# Default: 30
+	# Default: 40
 	# Range: 8 ~ 64
-	trench_width = 30
+	trench_width = 40
 	#Depth of the trench at its deepest, in blocks.
-	# Default: 22
+	# Default: 28
 	# Range: 2 ~ 64
-	trench_depth = 22
+	trench_depth = 28
 	#Radius of the crater on the mark, in blocks. Everything inside it is erased.
-	# Default: 56
+	# Default: 84
 	# Range: 12 ~ 128
-	crater_radius = 56
+	crater_radius = 84
 	#Depth of the crater, in blocks.
-	# Default: 24
+	# Default: 32
 	# Range: 4 ~ 96
-	crater_depth = 24
+	crater_depth = 32
 	#How far the shock wave throws, hurts and frosts things, as a multiple of the crater radius.
-	# Default: 2.6
+	# Default: 3.4
 	# Range: 1.0 ~ 5.0
-	blast_reach = 2.6
+	blast_reach = 3.4
 	#How many chunks of the trench are cut each tick (the crater cuts twice as many). Higher finishes
 	#big strikes sooner but makes each tick heavier; lower is gentler on a busy server.
 	# Default: 12
 	# Range: 1 ~ 64
 	chunks_per_tick = 12
+	#Which of the addon's default sizes this file was last brought up to; the addon sets it, leave it.
+	#1.9.0 made Halley's crater 1.5x as big and its blast reach much further: a file that still held 1.8's
+	#sizes untouched was moved to the new ones once (a file with sizes of its own is left as it is).
+	# Default: 1
+	# Range: 1 ~ 99
+	defaults_version = 2
 
 #What the strike leaves behind.
 [world]

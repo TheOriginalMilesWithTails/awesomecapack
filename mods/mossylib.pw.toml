@@ -1,0 +1,13 @@
+name = "MossyLib"
+filename = "MossyLib-2.0.0-1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "3e62bb5979518de7e5effff0f7dd5356e3d5065e"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9718492
+project-id = 1399257

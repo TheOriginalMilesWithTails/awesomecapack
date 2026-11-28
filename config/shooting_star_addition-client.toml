@@ -20,6 +20,9 @@
 	#AUTO only sees Iris (and ports that keep Iris's API). With OptiFine's shaders, set ALWAYS.
 	#Allowed Values: AUTO, ALWAYS, NEVER
 	shader_packs = "AUTO"
+	#The skills' title cards in their films (SA-01 HALLEY, SA-02 LUNA, and Proxima's PROXIMA CENTAURI,
+	#DYSON SPHERE, CORONAL MASS EJECTION and SA-04 PROXIMA). Shown with RimuLib's legacy film style too.
+	title_cards = true
 
 #Your switches in the Stellar Remote's menu (H). They are saved here when you flip them there.
 [stellar_remote]
@@ -34,7 +37,7 @@
 	#Luna's moon model stays where it landed instead of crumbling into the block moon, until you switch
 	#this off or leave the world (for filming). L in the remote's menu.
 	keep_moon = false
-	#Luna's Epic mode: the moon you call down falls slower and more ominously (24 s from the alarm to the
+	#Luna's Epic mode: the moon you call down falls slower and more ominously (20 s from the alarm to the
 	#impact instead of 16; everyone watching sees it), with the long cut of her music. G in the remote's menu.
 	epic_mode = false
 	#Distances in the films' readouts (altitude, the flare's front, the shock wave): false for kilometres
@@ -69,3 +72,12 @@
 	#The addon's plates in the remote's menu (its settings, and Stellar Convergence's): false hides them and
 	#their keys. The settings above still apply; change them in this file.
 	menu_plates = true
+	#Stellar Convergence's film: PANELS (each weapon's shot frozen into a comic panel, the grid shattering
+	#as they hit) or SPLIT (experimental, heavy on big setups: the screen split into a live part for each weapon). F in the
+	#remote's menu, on Stellar Convergence's card.
+	#Allowed Values: PANELS, SPLIT
+	convergence_film = "PANELS"
+	#The plates folded away to a small tag in the remote's menu (Backspace there folds and unfolds them).
+	plates_folded = false
+	#The "Less used" group of the selected skill's settings open (0 in the remote's menu).
+	less_used_open = false

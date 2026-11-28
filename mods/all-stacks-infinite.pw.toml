@@ -1,0 +1,13 @@
+name = "All Stacks Infinite: Stacks of Stacks"
+filename = "allstacksinfinite-14.1.0.11.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "df4d3d1a4ae573aa9f64d7f5d8acf1eaa81da190"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9466773
+project-id = 1685556

@@ -2,6 +2,9 @@
   "enabled": true,
   "onlyEnchanted": true,
   "disableVanillaGlint": false,
+  "unifiedOutlineColor": false,
+  "unifiedColor": "#FC51FF",
+  "sharedOutlineColorDefaultUpdated": true,
   "color": "#7FD4FF",
   "diamondColor": "#7FD4FF",
   "ironColor": "#FFFFFF",
@@ -24,12 +27,7 @@
   "runeLift": 1.0,
   "armorRunes": true,
   "runeMotion": "RISE",
-  "runeColorMode": "SINGLE",
   "runeColor": "#FFFFFF",
-  "runeColor1": "#FFFFFF",
-  "runeColor2": "#B98CFF",
-  "runeColor3": "#7FD4FF",
-  "runeColor4": "#FFE14D",
   "glow": true,
   "glowMatchOutline": true,
   "glowColor": "#7FD4FF",
@@ -38,7 +36,5 @@
   "glowGoldColor": "#FFE14D",
   "glowIntensity": 0.2,
   "glowSize": 0.5,
-  "glowWorldLight": true,
-  "presets": [],
-  "activePreset": -1
+  "glowWorldLight": true
 }

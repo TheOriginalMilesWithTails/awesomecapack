@@ -1,13 +1,13 @@
 name = "Iris/Oculus Shader Folder"
-filename = "iris_shader_folder-1.4.3-neoforge.jar"
+filename = "iris_shader_folder-1.4.4-neoforge.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "180874575964456fdc6a3f867cdb5cd5cd998eb2"
+hash = "d95f12efc7aeb2c52a0cf8cafd09c890571ccc23"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9195489
+file-id = 9846099
 project-id = 1351246

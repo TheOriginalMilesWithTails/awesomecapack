@@ -1,0 +1,13 @@
+name = "Flowing Fluids"
+filename = "flowing_fluids-1.0.8-1.21-neoforge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "4e518a4a9c8d5e251d615d1c7e592f39172b7b9c"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9467317
+project-id = 1108809

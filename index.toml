@@ -5,6 +5,10 @@ file = "README.md"
 hash = "6a5b061f1ecc18b5fd4c6a79f48a67bf4c781f918007cde566f569dcd11b2cfa"
 
 [[files]]
+file = "config/All-Stacks-Infinite.toml"
+hash = "727bf39238e3871615792e2554257cb04ae2959dfe9b1d9495920e68d8d3c7a4"
+
+[[files]]
 file = "config/BBEConfig.json"
 hash = "a1bdbd84f5af95c2de06cb8e8d05a9b34595a2f8bffc8a34590e605ac66f3eb9"
 
@@ -37,8 +41,20 @@ file = "config/SoundPhysicsPerfected.json5"
 hash = "814eb349b18ae5bd3df70e52423aebb0e87960d3d016e361aa9a37d3b8756e87"
 
 [[files]]
+file = "config/aeronautics-client.toml"
+hash = "8d41a8e549a15100345effd3c49bef8a83af14cfde829223146b2f8e04257dc3"
+
+[[files]]
 file = "config/aeronautics-server.toml"
 hash = "733a50c4a935c18257572c88cf0df06e85978671930984248d4dac1ffdfb6b19"
+
+[[files]]
+file = "config/aeronauticswinds-client.toml"
+hash = "d39d722f5d8839efeb94f46296dc0c1604306ac9346e468d16eb3dc70103f64a"
+
+[[files]]
+file = "config/aeronauticswinds-common.toml"
+hash = "5e57f95ae545ffc940ed819ff2ff3711553007190644472db5304303d0fcb7cf"
 
 [[files]]
 file = "config/aerowarptics-client.toml"
@@ -65,8 +81,20 @@ file = "config/ambientsounds-client.json"
 hash = "c98f572839ace55b0792042fa4b984311e7d876abdaccfc8a4694f5bebad766c"
 
 [[files]]
+file = "config/animatedhearts-client.toml"
+hash = "1906f1eea558d40024a8a14b8b91fcf1680d18610ff8faf0afa48f6a1b53bb3d"
+
+[[files]]
 file = "config/appleskin-client.toml"
 hash = "6a3624ed584e6d2c4323957c3ca3d17bf2c01c7bbb73b9ee487378ff69d88aba"
+
+[[files]]
+file = "config/azimuth-client.toml"
+hash = "508ee591fdb80db1aaf899bf798f8d22e7682fbe36728f555e38eed668b47c80"
+
+[[files]]
+file = "config/azimuth-common.toml"
+hash = "c7386c2e095faf8079add2e2046da0f6e2576069e9997bba550c438ba671b0f9"
 
 [[files]]
 file = "config/badoptimizations.txt"
@@ -74,11 +102,23 @@ hash = "cae5ba66971b2f61e0b523c5aeb8b8d4fa806f0bea8a1709860e4fea94426ac9"
 
 [[files]]
 file = "config/bedrockoid-config.toml"
-hash = "16906eaaeb0e17b58cf086eebb5e62afc037265066c9539d6221f4151b0903b2"
+hash = "9d033c7928725e4b1dded0676b92ff4ab6a97ab8d30d314ff88d60efca54cd52"
 
 [[files]]
 file = "config/better_fishing.properties"
 hash = "0b8a94ae528d91913570f7a189587fab5e4a6b4518bfdf23a480adc00090fbc3"
+
+[[files]]
+file = "config/bits_n_bobs-common.toml"
+hash = "ef974c139b71fdbc4cc14048f46150ff95e8d9911d32a0f5c5bd0b393742fb80"
+
+[[files]]
+file = "config/bits_n_bobs-server.toml"
+hash = "7cbe159ecaee877701616a6525afcc14ec04d8b114a77306413a3b3be0a4c505"
+
+[[files]]
+file = "config/block_dithering.json5"
+hash = "801d23ddf6da966adb971225cd2ea339bf462a11bbe21c7e4d6f5e69c96b7dba"
 
 [[files]]
 file = "config/blueprint-client.toml"
@@ -273,16 +313,196 @@ file = "config/burnt/mappings/README.txt"
 hash = "e93ca02a90694848e0804522b0429e2b87addb44d22a403a14557f8d09754b09"
 
 [[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/README.txt"
+hash = "4994830bc8e3e0e1579cb765c007a9d83f7f1f001de8eaae7634cf3e669c1818"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/burn_mappings/overrides.json"
+hash = "160d4dfa8a6a06ddb38e898148550ebc8e6135b9240f951d1dbac90abf28aef5"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/bamboo_blocks.json"
+hash = "f4ac7f51f53eb78f9d0c51f7e59ab771b90932f94716dc4f6c7a6e9baf84d2fd"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_burnt_dirt.json"
+hash = "97424b45a8937bc9d5857c55bd14c18b96ad001eab3663f8a427f48567d36e3b"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_burnt_farmland.json"
+hash = "d8472fa6b320a0bb60fb708f69521c87aed252bdcb358da8e378a9be3c36aefa"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_fine_leaves.json"
+hash = "18c1787add69d27bcc71addc67e6bbd35ecea634fe63b7f704334c75246aa2fe"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_hollow_log.json"
+hash = "f557c2e7bb2f506e7172a3517b544cb0e0652d6bfef355319e07628963aa197a"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_large_leaves.json"
+hash = "bee59cc882f268ff7accce9adef1fbb3d428b39be81c72333a2751114044ca42"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_medium_leaves.json"
+hash = "2ee5174be1949e355406e32b5064cc1c0dbbb19f241c3d388f3d71c683984911"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_small_log.json"
+hash = "73097d7f27691c4a73ccaa001fc7c32a1385fb589848ad6e7f1d9f626ea99c76"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_branch.json"
+hash = "6cb703aafc8652c3eb81020d6e7e21793cc83c87d3f44d653951d964da7f310b"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_button.json"
+hash = "70995c62d0f2f32ff0aa2f4d278cceb74c97ae1e198c4e059131baa8f43c5471"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_carpet.json"
+hash = "6c4d20f7b53e02f7107eb29db2c14306a68d7a17a989800377a704be44419421"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_crops.json"
+hash = "1989a772722853ab51c5f7462a957d2477cd04268951464990058cc34e37871e"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_door.json"
+hash = "0fdca74deb36adef2b8b6b6f6860777acd052eb5ff9352f3d9a4abdde0d2a995"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_envelope.json"
+hash = "7341681dc6d99e00e3246fcf932679c86c50dbd72a011f831361bb675b9ffec7"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_fence_gates.json"
+hash = "63ecc408c943535ec21ab1f6052f316cf856b812e1855d8236323f3919f149f0"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_fences.json"
+hash = "b84c4cc4b57cf1d9686230181c23beef5791ce0351637232bda1360fc7c503fa"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_fern.json"
+hash = "165582e82c7a586fae04b567f279ac9d4ff504320af5bfe3c1b83f09df9e3124"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_grass.json"
+hash = "d846f87863d4cf098d55c003d6c2f64788daa085d585f6058536e503c7fdc652"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_log.json"
+hash = "0431168e07821efced3ec60e9ad503dc31693622487a728fe8efbbbfc4d4d05a"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_log_slow.json"
+hash = "351d76bd71bd793ecaea0c147a5242b0f04e4d630295e1834138a2220ddf1ae4"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_moss.json"
+hash = "1757d0626592d0bc91623e10de87bd1d236d2db39e80705fd2efd216b1afa793"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_moss_carpet.json"
+hash = "9c5ddbe1cf20abb98bf0d399f5c07d164c109b4952afe32f81c0d5355cbd5d59"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_planks.json"
+hash = "69d64d323952e03588f9e2749346c2a3003e73ed34ec49a53f568d99224f3498"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_pressure_plate.json"
+hash = "99b67b3aee6e5ff2bc07e179fccde7088a46d362f60e1dc846f03eace6a0de07"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_root.json"
+hash = "0b173f2210d396c68c52b693bcab4c2f274c67a794bfe0e8bbe1bdf1a5563bf2"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_sail.json"
+hash = "d1ab419d9608bd67c96dec1d25cefa93f5d70d625dae49877c4961861c7a59d5"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_sail_frame.json"
+hash = "1443cfdd6acd4fae60aaef3f53779f4b70e013b0502febbdb612da4c9e170f60"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_slabs.json"
+hash = "7146d98826277fae4ded4d5df186ac5d6396dc3dcefb0c2f5be6cc43e002c5c0"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_stairs.json"
+hash = "699c5f2082e7c4f1f1939f94794c0c45d7bea1080c7a37815d541a4076d7b834"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_stripped_log.json"
+hash = "c9cb1fd44f03a394076d2150f67a5b22bb1ef66dc4808f7bf26adda797a45d33"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_stripped_wood.json"
+hash = "1e999aebcaa5f7e408a17b7d356ce9fdd7b33122b6505c71a781abe5a656821c"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_symmetric_sail.json"
+hash = "8770eac25da5cb2ef700ecd861ad38d1e5c0047a6fc3df27f08dbd71b171e61e"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_tall_grass.json"
+hash = "8a7a6820c3c01793c3cfa2c2d0165c203af8e00b9e35a48290d59fe5f11f1822"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_trapdoor.json"
+hash = "6460e7f7392f340dccc2629ccdbe105a09f6c6a582f86827b6fda9f067021cf0"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_wood.json"
+hash = "c31d162389764a37eee05568f5f4fce3936835e6e172dc8a01cbe452a49c7207"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_smoldering_wool.json"
+hash = "8a353cc8813cdab7ed67dbef43250a83d5a30b93c8d3f78c2f334c246a77ce10"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_vertical_slab.json"
+hash = "2b67194ea232d6f455a705ec50d9161a7638539538514c7905554e81042665cd"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/burns_to_wall.json"
+hash = "786335ad2b32e559834ddbcfe5cc452c5df94ffe7b7bec3aacef41b012cd8815"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/destroy_in_burn.json"
+hash = "c094c76a7f1b17efa6f9c90dd75ad627e15856ae2d4f3b8ddc83bd6037e90ff2"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/fire_resistant.json"
+hash = "6e0539cf90977cb21137b78e2d5f70144e0a56bcfe6105b19616ab7c463af7ab"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/vanilla_fire_burns_on.json"
+hash = "f29d956b35af617a72f995334cb11286ff2dc02309ac52faa82bf6899852dbbb"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/data/burnt/tags/block/will_not_burn.json"
+hash = "9cc2863d8185c3a17933820238f5cb1b760b405d02798cf6f981d6c1c0334ea8"
+
+[[files]]
+file = "config/burnt/mappings_backup/Burnt Block Mappings 1.21-20261124-185906/pack.mcmeta"
+hash = "998c6e1a0a388d86755e79d27615290f5929a85a52a85eb4e9cbcdeb219aa0ed"
+
+[[files]]
 file = "config/burnt_additions.json"
 hash = "41456a601d22ff8e70d45c2bc1f20aa10f2530b5c5fcf64ee5f80f7d8a8c96df"
 
 [[files]]
 file = "config/burnt_basic.json"
-hash = "ea04b7e0ba44b59810a4d59dba420806b267a02e2f874a3e85c46164b7379ada"
+hash = "d6f992aa1d0906af35d7db79ac67e8c1e2a092d8fca743222d4101b7c5a669b5"
 
 [[files]]
 file = "config/burnt_basic.json.bak"
-hash = "ea04b7e0ba44b59810a4d59dba420806b267a02e2f874a3e85c46164b7379ada"
+hash = "d6f992aa1d0906af35d7db79ac67e8c1e2a092d8fca743222d4101b7c5a669b5"
 
 [[files]]
 file = "config/cartridge_mod-client.json5"
@@ -393,6 +613,10 @@ file = "config/create-stuff-additions.toml"
 hash = "d6cb54312eaf10821b8fdbd0d07cb1f5bcce1c5fa26482495e3ca116e52718c1"
 
 [[files]]
+file = "config/create_assembly_animation-client.toml"
+hash = "30efb4c4da743d6823273f1d60256b8441f469dc79b382cf4ef9d64da898d26d"
+
+[[files]]
 file = "config/create_high_seas-client.toml"
 hash = "b9f4d44210733ee498ddcca37808d971d40fcd444415a256817ddfbd4eb4ddec"
 
@@ -401,8 +625,12 @@ file = "config/create_high_seas-server.toml"
 hash = "84797dede4708beaf53549ed9d55ef55abbac8418c7aa4a6317b932d3556672d"
 
 [[files]]
-file = "config/create_hypertube-client.toml"
+file = "config/create_hypertube-client-1.toml.bak"
 hash = "1e656302c25b03ffb6410e1e8aaa54abbaa38059072de303dd6736cb116c3c69"
+
+[[files]]
+file = "config/create_hypertube-client.toml"
+hash = "dc053a02751447c76c40e3731bf9f28de1571938504d2fa61aafb8c89869d7e7"
 
 [[files]]
 file = "config/create_hypertube-server.toml"
@@ -453,6 +681,18 @@ file = "config/createnuclear-server.toml"
 hash = "89fba436253fe8463baac8a71a69e3f4ed1d673197d535eaba0e5f216d0cea4f"
 
 [[files]]
+file = "config/createnuclear-telemetry-environment.toml"
+hash = "494f3fb386fc7f50ce95c28294fa4cddb769fd58cb9733eb4f1cd29005b0c15d"
+
+[[files]]
+file = "config/createnuclear-telemetry-reactor.toml"
+hash = "f98454e53218aaa196ae749679a666adf27bdbf27ff144b1d97980b912f7ef72"
+
+[[files]]
+file = "config/createnuclear-telemetry.toml"
+hash = "48edcfbaba0209cf94840843088870bb56b596f52dc8f77f2433c64661b32607"
+
+[[files]]
 file = "config/createoreexcavation-common.toml"
 hash = "6b87e43f057460f167d20bd2cb0ac968be0565df049b2ece98921179cf4ccd0e"
 
@@ -469,8 +709,16 @@ file = "config/createpropulsion-common.toml"
 hash = "bd7194849785c9704eb361f82d084f3e92e2374f518946e786c5016ce027e9e4"
 
 [[files]]
-file = "config/createskys-client.toml"
+file = "config/createsky-client-1.toml.bak"
 hash = "a3b104850d632c455780c7144503c2b1cb8a7b3c042697419d89f1f9ed4a28aa"
+
+[[files]]
+file = "config/createsky-client.toml"
+hash = "c87df07cb8c102ebbde571a0311e0dfc808f2f5e5b7a72ac8ffeab98be560d79"
+
+[[files]]
+file = "config/createsky-server.toml"
+hash = "79ae10a491f8ab7019f6925cf0ea6c9b67232b149bc2eae6674ebd9077889615"
 
 [[files]]
 file = "config/creativecore-client.json"
@@ -507,6 +755,10 @@ hash = "3c34cf9f7918c6a9ec15b14a87aa4570a751c1688f8ac01cb2e9acfb9392a734"
 [[files]]
 file = "config/cwb.json"
 hash = "cbbefefabc33f6fe1d8144dba1862d0677f5c5da966bd2e3b8fe2d76c7068db4"
+
+[[files]]
+file = "config/dnd_aero_compat-common.toml"
+hash = "c134947807ae62b84cbd7622a4938c3a3b9b9877773bd41b5cf785861bcb405e"
 
 [[files]]
 file = "config/dndecor-server.toml"
@@ -590,7 +842,7 @@ hash = "7b7ed0f6f58829fcd1c9ed4d1c7f639c63d64d1d482eb46eb45bc56d86467929"
 
 [[files]]
 file = "config/fabric/indigo-renderer.properties"
-hash = "8d6c9bd113d24bc2a6227e41eaca4fc950c7a1e2a5090069721ed3623d7a8ee2"
+hash = "4a133ed95115d126979a53786e4bba314673db5ab4bf4476bac997de1c9961c1"
 
 [[files]]
 file = "config/fancytoasts/general.json"
@@ -598,7 +850,7 @@ hash = "267cd5153fecd073d0777ed2a8aae3e8703a084262d3a09781f026d15b3c0d02"
 
 [[files]]
 file = "config/fancytoasts/toast.json"
-hash = "ffd770dbe37acf49f080f2715e2ea11475afdcb5437127a50176fa966c9375f5"
+hash = "4aec80bcc6f33001a8acbcc5d87dbc7a85a3bc8e9eb0ffc2f1f9c957ac4559b4"
 
 [[files]]
 file = "config/fancytoasts/toast_filtering.json"
@@ -621,6 +873,10 @@ file = "config/flerovium.json"
 hash = "e236ec86219100c4d003a5eb9b76f9445fd8c8af064d4c12b9b368bbfbfe3745"
 
 [[files]]
+file = "config/flowing_fluids.json"
+hash = "20f48ab8f7b448e0d13bcb5b1f2121a2a46209917d6a1524067cfab7a5a5d480"
+
+[[files]]
 file = "config/flywheel-client.toml"
 hash = "cf802bcdb805f78b2254eca13ab89f0d36a2404124eeb4e743019f011c981807"
 
@@ -637,12 +893,16 @@ file = "config/galena_hats.json"
 hash = "c427871edf0f085393425997b7ffcd0c2e54278376dc9f7390619a21bc3264d7"
 
 [[files]]
+file = "config/guitween-client.toml"
+hash = "d36c120f481fbf472380f81476669e5843896bc798844ec12c9fc35bc04e2124"
+
+[[files]]
 file = "config/handson_delight.properties"
-hash = "ac201c0a61f2c11a5057ed786dd70e71923db1bf0eea3bfe10e30da610d6c7a1"
+hash = "9dde3192c80fdb54e04d75c529f1cf34f855e760cbc1ab5c696c6cbd7bf0603a"
 
 [[files]]
 file = "config/hmioutline.json"
-hash = "8979e8ba4b0f87aac3100b9f9d864e8f21d1c82137df2232cb7cffc4c6c0ff29"
+hash = "401dc7ef1a02e2097144be0222c49eba606756cfd0452e085715d2a2a3344dac"
 
 [[files]]
 file = "config/immersivedamageindicators-client.toml"
@@ -653,16 +913,24 @@ file = "config/immersivemessages-client.toml"
 hash = "10ddee729805619de8a388a52e5d9b9875fb5c93567bf41e385727b8215ef039"
 
 [[files]]
+file = "config/insightchests-client.toml"
+hash = "37ddfc78933bd5900fea66c32e879360b58b2d95451a7d1d6c52540b0ad0a834"
+
+[[files]]
 file = "config/iris-excluded.json"
 hash = "4d3264b58c502afaeca3f44e8d2db0843c54b8ba957afd21a2d450fe10dafefb"
 
 [[files]]
 file = "config/iris.properties"
-hash = "0b73eeba518d86b92c36ba913f967f1a6cf06cc6720d4d53bf54c2bb346dbca4"
+hash = "ef57b3378a2934fc580da80e6ab7b4f88b97d41e3a879ce03927dcb90c67870f"
+
+[[files]]
+file = "config/iris_bonk-client.toml"
+hash = "7798812d5c6436e67c075403e947f8f4ca66187ebf59f55d001dd8b523a8ebec"
 
 [[files]]
 file = "config/iris_shader_folder.properties"
-hash = "e544128ff43245b3c397d6d2ac8fa8c42ca15d748c38a78f01f1c4a0edc8f2f8"
+hash = "b53682f0e59050e786f243bbc377e9906e3545284a84d551a215a3d1c4cfee98"
 
 [[files]]
 file = "config/itemphysic-client.json"
@@ -694,7 +962,7 @@ hash = "da24b98f63892e1821d01afc5b7079d19696151d227830f5ba8f7abaf59f06ed"
 
 [[files]]
 file = "config/juxtui/last-panorama.txt"
-hash = "ff61d7c7d6d28a9b20616daa1d4bece1b7488dedc26791d3a1618472a5fc80ce"
+hash = "3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b"
 
 [[files]]
 file = "config/juxtui/panoramas/v2/06ae4e35f69c4cf9eb107608ce7d6ba961e4ea4970daa527e3f5ad0bab6b87ec/depth_0.png"
@@ -749,32 +1017,36 @@ file = "config/juxtui/panoramas/v2/06ae4e35f69c4cf9eb107608ce7d6ba961e4ea4970daa
 hash = "90a576b217125dcba6c45f83816ad1b123bc121456f7a263b1f828b40084c99f"
 
 [[files]]
+file = "config/juxtui/panoramas/v2/3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b/capture-start.txt"
+hash = "8d33194a86f3077368dba32587de5419f21d219217a54c757af5d1fab43db673"
+
+[[files]]
 file = "config/juxtui/panoramas/v2/3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b/depth_0.png"
-hash = "330a4905ba93543494e5d7e27264036a84f9c1b1a4bf261b2827498059cd8f35"
+hash = "a29a2f6cd25d9ebbecf1c56c9f6cba0ef0f3501a2c251e177f7be03c105e4ed5"
 
 [[files]]
 file = "config/juxtui/panoramas/v2/3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b/depth_1.png"
-hash = "b4f1360c10f075a4c84d1453aad3ccf501d6314b99688117e53e8286f3c2dc82"
+hash = "c50e9ebe23dee0d253739a64c86826edbcc03ded6c62585f5510d2ac37d6fd49"
 
 [[files]]
 file = "config/juxtui/panoramas/v2/3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b/depth_2.png"
-hash = "fe1b3ed3a625ceb2a41800e6a7e41fb15c759bc4b800a7eb63900efd8d9b2706"
+hash = "03094bc5dd1af7d6bea5dc0c5b86f7b506ac25033e40f8d3f2e0aed7d63ef8ae"
 
 [[files]]
 file = "config/juxtui/panoramas/v2/3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b/depth_3.png"
-hash = "da91cd7259b77c797a4364ac5c08a3f249fc341f895b01dea12834fee180d2fa"
+hash = "e169cd0563afe472925f3352aef05afae08783f68ffeb361ed7e14e50f735e8c"
 
 [[files]]
 file = "config/juxtui/panoramas/v2/3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b/depth_4.png"
-hash = "1e1292551e4d8fc1c344882afe6ea7063b914c4f8f2e4efc0e573c9adab6ef2a"
+hash = "89e4d5c5cbcefc57feaa84788ba230b5a042d2360d47be06990246d0e54b31fa"
 
 [[files]]
 file = "config/juxtui/panoramas/v2/3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b/depth_5.png"
-hash = "0d1e16fa1e7042e68f0fc53edfb0d7c2f2501f61b1be21182955cd4baaf67e83"
+hash = "72c93138c36b9f7b78886e1001e32170746f53ad2e255fc3d90584e148e72c91"
 
 [[files]]
 file = "config/juxtui/panoramas/v2/3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b/fog.txt"
-hash = "1ac03265da19944a39119cd8f2414e21ea13be4fa3d74cae982d44a412db7195"
+hash = "b20578d5996c035f72f604f1591a3482b5f7208694f673e41cb8c14c2b7aeccf"
 
 [[files]]
 file = "config/juxtui/panoramas/v2/3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b/key.txt"
@@ -782,59 +1054,63 @@ hash = "3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b"
 
 [[files]]
 file = "config/juxtui/panoramas/v2/3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b/origin.txt"
-hash = "16a45f00016d9ce95af59f70e54aa40baba259dce18992260fccc8a2a4c1f4a9"
+hash = "93c4a5450df4e04a027c08ffeb70c58c5b2c3f11e6f48024d4b8e494fdb56bc5"
 
 [[files]]
 file = "config/juxtui/panoramas/v2/3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b/pitch.txt"
-hash = "d34e170f017f4510c2e09c9c669a647c131074176a35bcdfe3be8a5fe64ad1e5"
+hash = "c526ea78de79077c3ec1ca743734dd4960ddb536443e38c584083c327d6f75ad"
 
 [[files]]
 file = "config/juxtui/panoramas/v2/3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b/screenshots/panorama_0.png"
-hash = "27e56aba253fc43201364a1105f56f10445e49f83bbad543247533ef630c60c6"
+hash = "886e995745dc4a4078751342f6525863bc48db648606b642dc09928ccedc2cb7"
 
 [[files]]
 file = "config/juxtui/panoramas/v2/3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b/screenshots/panorama_1.png"
-hash = "5cc8679254d543e7e5f516e942737fda93d67bfbfdbb6414c5368b2707c6ddf4"
+hash = "00e9a1cfe0b8908c20b76155e76f05f7bb2986186cdf591df6db8f1f82fde3bf"
 
 [[files]]
 file = "config/juxtui/panoramas/v2/3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b/screenshots/panorama_2.png"
-hash = "0c084d6438fc1b50074c330bd56b6990189c1166f56bdab950ad16706d6e01cd"
+hash = "f4ad4a23ad3b681c7b19a4a16bb991663ab512bb27cfff8a2fe69648786fcc5a"
 
 [[files]]
 file = "config/juxtui/panoramas/v2/3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b/screenshots/panorama_3.png"
-hash = "8b0d6976f8117593dfcfab298d6d63025c225e6e3595a8df0e997314ff364751"
+hash = "23a98f7201b991f2e0b9a43584353e0061479c4cda7e9ec552d8dae118ac6234"
 
 [[files]]
 file = "config/juxtui/panoramas/v2/3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b/screenshots/panorama_4.png"
-hash = "a61ee2ccb614602759329cb562eb31ae4cddbd6746b5c8f074aa34d79cdef66d"
+hash = "d7e184c308a42208e7d00949b9e670f706919e563b27267e1403140c1c2adeef"
 
 [[files]]
 file = "config/juxtui/panoramas/v2/3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b/screenshots/panorama_5.png"
-hash = "b22e79d45efd2afc52462fbe133ce83e2d0583e820f6ca862b805094bf5e0e1b"
+hash = "b9288a9989c8f4d42b38f043350b740ebeb962101bcdbb7581eaeb6aa96c6b89"
 
 [[files]]
 file = "config/juxtui/panoramas/v2/3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b/screenshots/sky_0.png"
-hash = "91a843d5366bd0d542767cf4e2f8ca37a68068d3ca0e065dddd64ea248f00686"
+hash = "d4193a374a16034f692c9a5afb95cfcd8ec9056d2e9f5120bcdc6b820fa8caf1"
 
 [[files]]
 file = "config/juxtui/panoramas/v2/3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b/screenshots/sky_1.png"
-hash = "fbf64330fe9ecd459f9998230e6a61d61c7993d07bd4d9bfd91a0ed404ada5e7"
+hash = "2262834b0da04855bcbe62d213d7f83bd9f710286f9b305b4e592d4b1986ba07"
 
 [[files]]
 file = "config/juxtui/panoramas/v2/3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b/screenshots/sky_2.png"
-hash = "8cd4c4876822b18389c6812bdf604a8ffb147a70fd211c6ff35e21bc81134311"
+hash = "4a302a76de19d239f825c1a56736bcab0434a650002496faf7a3b7d3ba2ba54d"
 
 [[files]]
 file = "config/juxtui/panoramas/v2/3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b/screenshots/sky_3.png"
-hash = "4a2af229bd598c349cb4e08c20cafe3c0ea17c97424db1ef3cbe96ad4faf5b72"
+hash = "7687c4c565d1b0b4b4abcfffcf8accb437e83dd4ca12d316054d03394e1f927f"
 
 [[files]]
 file = "config/juxtui/panoramas/v2/3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b/screenshots/sky_4.png"
-hash = "d3eb4b9a031489448a3f3654d42ce2a5834466201d584d7f89b38c885b5ccdbd"
+hash = "d399965a4697ef467996ee8d5d1193cae9244ca1f10fb529776b9b09336d07a4"
 
 [[files]]
 file = "config/juxtui/panoramas/v2/3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b/screenshots/sky_5.png"
-hash = "70b73667550bd6155b65ff1e78b8cb638b79f83a962722e0f4cbbcf04b30c961"
+hash = "ec8c11bcc0e4aebcc4b840bd30bdc006cc90a48770a074dcbe144676636ef1f1"
+
+[[files]]
+file = "config/juxtui/panoramas/v2/3dec67c20ecb59a40facc246cdf0432bd6e3e62aa473430892f900ff081d604b/yaw.txt"
+hash = "8aed642bf5118b9d3c859bd4be35ecac75b6e873cce34e7b6f554b06f75550d7"
 
 [[files]]
 file = "config/juxtui/panoramas/v2/ff61d7c7d6d28a9b20616daa1d4bece1b7488dedc26791d3a1618472a5fc80ce/depth_0.png"
@@ -925,6 +1201,14 @@ file = "config/juxtui/panoramas/v2/ff61d7c7d6d28a9b20616daa1d4bece1b7488dedc2679
 hash = "967d9fb9cc7891ae39ddba434a58b946e6b90b7f8798ef05351f64b969d8d397"
 
 [[files]]
+file = "config/kiwi-client.yaml"
+hash = "d9def454899a78979c8ed8ee90a654691ef4ae62e0d3ccd3c5fcd3a5a2c23c35"
+
+[[files]]
+file = "config/kiwi-common.yaml"
+hash = "202b5a7ab19c1cfff344bd6546be24f8c10a3e92632551ca83ab636016e9d72f"
+
+[[files]]
 file = "config/konkrete/locals/de_de.local"
 hash = "79a34cfd15c2d9c06498dc221be79279507d9b57666cd44f8d2c2cf95d3582ef"
 
@@ -957,6 +1241,14 @@ file = "config/lithostitched.json"
 hash = "ce8ab190281862b0554c92043c2bf8af106fbe4116bcd6dab433f6506781dbc0"
 
 [[files]]
+file = "config/livingwind-client.toml"
+hash = "c67c8b5892ed8f2e0195d1f6053c475197adef53f59e085bea1ab65c9694ee7d"
+
+[[files]]
+file = "config/livingwind-common.toml"
+hash = "860ccc1af419e6b34e9b857c125979d916309260eea15435b89e0b04125f3f22"
+
+[[files]]
 file = "config/loconautics-client.toml"
 hash = "13c8ff84fccbda6383fad46fc317d7ce98b8a628dc8ea94aa1e74ab6221ac1c9"
 
@@ -965,8 +1257,12 @@ file = "config/loconautics-experimental.toml"
 hash = "ead9b5e4388412ef4f15d54e301114980a5987cf821035d0d151b9e3054f3dd8"
 
 [[files]]
-file = "config/loconautics-server.toml"
+file = "config/loconautics-server-1.toml.bak"
 hash = "621e67ff15eae00c484db181fdcd16a791315f69b8abe95a41d4a75fc1a7461b"
+
+[[files]]
+file = "config/loconautics-server.toml"
+hash = "1a0692e6b1a93f333084cba33c42a23ef72d65f6dad90a626918b58ceaaf11c1"
 
 [[files]]
 file = "config/minecraft-cursor.json"
@@ -982,7 +1278,7 @@ hash = "ee24e2b1bc100942a1c605f996255742cd6a5bb3662877aa906bc301100ccf27"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
-hash = "cda1de84880f439d9c8a025861a483d51972e76b8a5a6a253dd0196aec821ac5"
+hash = "dd545602d84861d3c9bf7f23e751a44a89d43560a6d8827dd212f45cfd357863"
 
 [[files]]
 file = "config/modernworldcreation/config.txt"
@@ -999,6 +1295,10 @@ hash = "ce17e22174f8d796e792c87dbe7c2cff8360686edfb59080adf905e26df144ea"
 [[files]]
 file = "config/moreculling.toml"
 hash = "db63bd41fae1b92828f13b34b93215549ca167ccf44a4c09d050fe559fa203a5"
+
+[[files]]
+file = "config/mossylib.json5"
+hash = "11265f2c7065ff5e8461fc9b4ea11d30b6cc8b29f4ef77959e0f59925825dfe1"
 
 [[files]]
 file = "config/neoforge-client.toml"
@@ -1077,6 +1377,10 @@ file = "config/punchy/triggerable-keybindings.json"
 hash = "f07bb7a059a2b0416a62fc1e2932ca459f807c9e3937dba42d7a7c9dec47bd04"
 
 [[files]]
+file = "config/punchy_moves/camera.json"
+hash = "6c7c6423db73edce7846be29f8d69fe8432b2fc842e018b1820f81e73ba25c2f"
+
+[[files]]
 file = "config/punchy_moves/tutorial_seen_v1"
 hash = "47a8dea66db04a6f2a18b6e27ef53a56f2122c0733e67f3908f1485fe1d4547f"
 
@@ -1121,6 +1425,10 @@ file = "config/sable-server.toml"
 hash = "086c61695c31826b3fbcd4e5f55be8f42c3e4f25d6e1d3ffb680588a7457d2bc"
 
 [[files]]
+file = "config/sable_flowing_fluids_compat-common.toml"
+hash = "a3b9d92ed9e100a6611a7606ae60bda23ebad49d362e1802d462494dbe78cfb8"
+
+[[files]]
 file = "config/sable_sa_compat-client.toml"
 hash = "d0402f992bd3df7bcab79fbcc838688da52c52b26665e0ba5f5bb802f07733bc"
 
@@ -1137,12 +1445,24 @@ file = "config/sablejade-client.toml"
 hash = "0f067984036cb0006cc207e601436a28c29e5b55b19d3456ad70c881b5ce5c40"
 
 [[files]]
-file = "config/shooting_star_addition-client.toml"
+file = "config/shooting_star_addition-client-1.toml.bak"
 hash = "5c9f3d2609f7475beb242ca0dfda27c19d1c400d24122d18dfe7d64eb1b08486"
 
 [[files]]
-file = "config/shooting_star_addition-common.toml"
+file = "config/shooting_star_addition-client.toml"
+hash = "ec3ab0801b1c594f7458faf44cf8148481a07035c0233a6e99d461dc2dce00a0"
+
+[[files]]
+file = "config/shooting_star_addition-common-1.toml.bak"
 hash = "a67dfcd1ee0eb2e8b75ed49175222eaab8a0c1fb8b97580e2571dca778470181"
+
+[[files]]
+file = "config/shooting_star_addition-common.toml"
+hash = "2810c3f28c59ba956e592bf48424e2b5a25c46522fdd6bdcb4f11a581b8c5c8e"
+
+[[files]]
+file = "config/shooting_star_addition/music/README.txt"
+hash = "41f512563ff90d914c5cb84fd2ca4080d425a02b3e3f86e7086d54daadef776f"
 
 [[files]]
 file = "config/simulated-client.toml"
@@ -1153,8 +1473,28 @@ file = "config/simulated-server.toml"
 hash = "74ceaca226933e2471df76e5f6a8b1d0e2e339754419fd7c0c8f37fb3b90d243"
 
 [[files]]
+file = "config/simulatedcoasters-common.toml"
+hash = "97fa738939cb6a7e0ab5bcd7833544b1bde56b41e314c8a1e37278154082a874"
+
+[[files]]
 file = "config/skinlayers.json"
 hash = "45162f45aa2db525a0edc483959f35b6d958ba2e54066a4f87e7f3c3f0f99166"
+
+[[files]]
+file = "config/slashh-client.toml"
+hash = "d999214111e7294d2f1bc925c5146de604b28dc85b4f67fee192b992f70f29eb"
+
+[[files]]
+file = "config/slashh-common.toml"
+hash = "5aa51900349d1be55f25b21caab5ffb44c2536d17b99ec4d7bad1d820796454b"
+
+[[files]]
+file = "config/snowrealmagic-client.yaml"
+hash = "34909564dc66fb400f716437577c349965144e46febfb432a388aed3b0fe81e9"
+
+[[files]]
+file = "config/snowrealmagic-common.yaml"
+hash = "8f8025b297cf31a51c0a9dca39d02042055e300a8c4c983e4a79d543c6e2a108"
 
 [[files]]
 file = "config/sodium-extra-options.json"
@@ -1174,7 +1514,7 @@ hash = "b627c4456e6fa0bc4b5f85e2f1cd949faedae3cb9afdaf2a5f52e6f3b6ae1f01"
 
 [[files]]
 file = "config/sodium-options.json"
-hash = "44478bef0973f1aa587c0493568a5cbc5426233b611f14bd2be489b5b862fa7f"
+hash = "ef3242a314c4311b64b88ce016acea790d42a35f7c81f0a02934841e64efcda1"
 
 [[files]]
 file = "config/spark/config.json"
@@ -1190,7 +1530,7 @@ hash = "8057ccf4540ea269b0fc332225859f44d8f3a55d891fa2e7a3447b6202658d2a"
 
 [[files]]
 file = "config/submarine_hull.json"
-hash = "456c4079579298d0a7a8b6ab27b0f586aeaa8f99bffe2f03c3faedc02319bfba"
+hash = "da4ea019ac51d3963ca96221d5905f8ccfbd52a9fc266bb00f886a7577e1d060"
 
 [[files]]
 file = "config/subtle_effects/blocks.toml"
@@ -1269,6 +1609,10 @@ file = "config/tss.yml"
 hash = "5abaaa875e94bf0fab274069fed7ae7ca27ebc79c376c79182e4276a5a5e3de1"
 
 [[files]]
+file = "config/vibrancy.json"
+hash = "cfdc0e883894bdff843336c56d46daace17d6f59c8003510db34ed1d6e02a472"
+
+[[files]]
 file = "config/visuality/config.toml"
 hash = "a8a8fae159b73acd8e2604c46cae7123f67538ddc007c0293d390b08f2b5e57e"
 
@@ -1301,16 +1645,16 @@ file = "config/wakes-client.toml"
 hash = "d8eb0ca028ca4f8402fa37fa5eba951e01c77db79e6cc91d03ba501a175ebd0d"
 
 [[files]]
+file = "config/wavify-client.toml"
+hash = "7794b5d5531d4c3569117be551391d9cbe2818edcd0374eeb7ee1c918fc6877b"
+
+[[files]]
 file = "config/weatherglass.properties"
 hash = "8b0d619ba40d3b5db438d129d402d9ac9dc2ef355865397b8ef73ea6163364a1"
 
 [[files]]
 file = "config/yacl.json5"
 hash = "121b93764159be6fb7dab523b29a844e2bb78400ce8c48f52135a097e9b0006e"
-
-[[files]]
-file = "mods/CreativeCore_NEOFORGE_v2.13.56_mc1.21.1.jar"
-hash = "51f7bacd997e7821bf927a96939c901dd3b8f6d5310fda672dc01140a6192da9"
 
 [[files]]
 file = "mods/ExecutiveOrders-0.3.6.5-1.21.1-beta.jar"
@@ -1322,6 +1666,11 @@ hash = "0a367e2c4bac17ed84e3c2b002149e4f0d0383ee46f30cec026a4c2a4b20384e"
 metafile = true
 
 [[files]]
+file = "mods/aeronautics-simulated-copycats.pw.toml"
+hash = "72178d0bc088bdffccef757a1ba84d84c3fc5b4a077e9e47b37a84acc2150392"
+metafile = true
+
+[[files]]
 file = "mods/aeronautics-wind-and-weather.pw.toml"
 hash = "94cef0447187770439ec0bb95d2f5da930fb3c58a409b5064a3e7776f6b53e4b"
 metafile = true
@@ -1329,6 +1678,11 @@ metafile = true
 [[files]]
 file = "mods/aeroworks-1.5.0.jar"
 hash = "7e9745569a75eb613a9f75c9308aa2c806d3f0fab3a272d98647a13d3fa41641"
+
+[[files]]
+file = "mods/all-stacks-infinite.pw.toml"
+hash = "ce5caa5ad4e00a6748a59c27dc74d913953de7a5b284a1ce460c26426bf57ded"
+metafile = true
 
 [[files]]
 file = "mods/ambientsounds.pw.toml"
@@ -1355,8 +1709,13 @@ file = "mods/atmospherics-2.6.5-mc-1.21.1.jar"
 hash = "8739aca6332cc8ef9a3804e4ee95d57307d51f336ba6941c68a0da5d42117021"
 
 [[files]]
+file = "mods/azimuth-api.pw.toml"
+hash = "b57781f292afbad67aa4dddaa6a13f170301a488bd9d3e93d82158381fe98349"
+metafile = true
+
+[[files]]
 file = "mods/badoptimizations.pw.toml"
-hash = "e2f2a6f6ff38054ce8d91a43a20b79ea7b4e84cb924142fb7d2bcfdd95fe5b57"
+hash = "7eb4e4272a4b0ab03ea49c7335f4f990d557d16b8ce77145a0f7fb73ff044f05"
 metafile = true
 
 [[files]]
@@ -1381,6 +1740,11 @@ metafile = true
 [[files]]
 file = "mods/biolith.pw.toml"
 hash = "f53d98dc09fb5abb52798e5dfd25297d85a290e1e4874d8208b981654799121e"
+metafile = true
+
+[[files]]
+file = "mods/block-dithering.pw.toml"
+hash = "55d98619f2771cb3abc536dac4af9b24e5f4bf64acd820a38b1fdce8583cc43f"
 metafile = true
 
 [[files]]
@@ -1516,6 +1880,16 @@ hash = "b6ac94e91f766466186d350ed45a79fdcf7805f34d9170ccc8612ff47983a5f5"
 metafile = true
 
 [[files]]
+file = "mods/create-bits-n-bobs.pw.toml"
+hash = "613a7fa70e1f16ef4325fcc01b5e383a1d4676dcf967a85be81a6b6fada5f46e"
+metafile = true
+
+[[files]]
+file = "mods/create-coasters-simulated.pw.toml"
+hash = "2f81f6a35628bbb9e1e77bd225820614f18b45f4b1a1e6866d5b04cee75dbf6b"
+metafile = true
+
+[[files]]
 file = "mods/create-cosmonautics.pw.toml"
 hash = "6f59aad6d7ec4baa81345583b5e3c82e99129e52a64905421e1ea2cd835d9538"
 metafile = true
@@ -1528,6 +1902,11 @@ metafile = true
 [[files]]
 file = "mods/create-deep-seas.pw.toml"
 hash = "e64dfee39791ca0193760cc862a58a1d563317788d6e556e8c2c76fa1dcb3aae"
+metafile = true
+
+[[files]]
+file = "mods/create-design-n-decor-aeronautics-compat.pw.toml"
+hash = "17e282e08b3880c23f1baf8ef6467558312497999522c41aee5bf41aec30b15c"
 metafile = true
 
 [[files]]
@@ -1591,13 +1970,13 @@ hash = "4b0ca63279620ec9ba4c63820a9d4f9ceea9b717227137ea19e5c420c820f858"
 metafile = true
 
 [[files]]
-file = "mods/createloconautics.pw.toml"
-hash = "075bbff94d93dc64557e5b4439402e98c46ca0444f7e779d66ef81070f25a4d0"
+file = "mods/createnuclear.pw.toml"
+hash = "8dcf61121613977f608e8cb6c961fba0866721efe44423faec08abda8b2a20f9"
 metafile = true
 
 [[files]]
-file = "mods/createnuclear.pw.toml"
-hash = "8dcf61121613977f608e8cb6c961fba0866721efe44423faec08abda8b2a20f9"
+file = "mods/creativecore.pw.toml"
+hash = "ff2e6f93572fef4085df0a056fe1184305d59607f0c23fe68e1861a9e1b73e7e"
 metafile = true
 
 [[files]]
@@ -1621,7 +2000,7 @@ metafile = true
 
 [[files]]
 file = "mods/diegesis.pw.toml"
-hash = "f18a44ab852e06e473d2e9b766ac1dcacb5c451d1a4b187b0705c71bc012a432"
+hash = "a231455eae10453619aa12ca2733f0c8d2417db25f4a5839f87cc8df8e4bb2dd"
 metafile = true
 
 [[files]]
@@ -1710,7 +2089,12 @@ metafile = true
 
 [[files]]
 file = "mods/flerovium.pw.toml"
-hash = "988c6c0843f579257b6e8f730c04912ea5b1d0d47826b10adbf9fb0ac4287287"
+hash = "6990e5b1480874c8c012f74c61fd50778eec1f42487ba9f31b8db3a8706b68ea"
+metafile = true
+
+[[files]]
+file = "mods/flowing-fluids.pw.toml"
+hash = "3eec29c948d3f8bf7435fed85d93553f01b215c11209c4c95f9cdd2c3549d074"
 metafile = true
 
 [[files]]
@@ -1719,7 +2103,7 @@ hash = "bcbb5d8479032690d53debfcf61c0477080ff6d1d4dae9a9a85122b47377646a"
 
 [[files]]
 file = "mods/fwa.pw.toml"
-hash = "4d95e191aae5f0cd6dadc77ed7818fd97607fc7cc92661d61ef1c60d34f05a16"
+hash = "3f6ebc44af6491e171e745cf2faf14937f7bcb88647799391e473d5c35c40c07"
 metafile = true
 
 [[files]]
@@ -1729,7 +2113,7 @@ metafile = true
 
 [[files]]
 file = "mods/geckolib.pw.toml"
-hash = "04fea0f3f55873a7488c64d617762f430744354908e7f385f385d4fa75b535bb"
+hash = "92ab1abd1a15ddb0055a0f6a55ddba287a82dcb559b7f31775e4f969d2f996e8"
 metafile = true
 
 [[files]]
@@ -1739,7 +2123,7 @@ metafile = true
 
 [[files]]
 file = "mods/hands-on-delight.pw.toml"
-hash = "5840a977453609ef411b97ec748a015f74ae24c14322fe139a25d7df4a913363"
+hash = "cfb23f449bfa44528fa17a7abf9206ba2ef471eeedfcf334bd74c87d72f45816"
 metafile = true
 
 [[files]]
@@ -1768,8 +2152,18 @@ hash = "f1cec80f06a6bb696ff7250c273e328519944adb6b677dcd2476b428ede02e4e"
 metafile = true
 
 [[files]]
+file = "mods/iris-bonk.pw.toml"
+hash = "fa8ac6e19b3845b641386b8ef6e1b2a139592a9c5faf8aa1c07c2e1ba6e638ac"
+metafile = true
+
+[[files]]
 file = "mods/iris-shader-folder.pw.toml"
-hash = "cedc8aeb81c1869aa8fb2de46bfad4b432cab2341ea7226873167d9846eaaf9a"
+hash = "b91e6f4285a3de8423f3b84ab873a8b42e5a5bf2952cac871e03e1edcabc2434"
+metafile = true
+
+[[files]]
+file = "mods/iris-veil-compat.pw.toml"
+hash = "c5c1706c743c945a39fa3c0d44b37bef082be3f428bf80ed12d9686996d76475"
 metafile = true
 
 [[files]]
@@ -1798,6 +2192,11 @@ hash = "4b0a995f7cfa19951ba585aa320a1f4ef1a755a38b608adcff2f9ddd156b195b"
 metafile = true
 
 [[files]]
+file = "mods/kiwi.pw.toml"
+hash = "083c9d609335090c7fd62c13c146c0739306f597096e257fbdae6cdbb1917019"
+metafile = true
+
+[[files]]
 file = "mods/konkrete.pw.toml"
 hash = "e8ad4c0b1a01858f6d653672472641f24aeacf7d6fb3b63a4358157312381a76"
 metafile = true
@@ -1823,6 +2222,15 @@ hash = "93f98a3019a5ce1bda97af2c3e937aaa2adbe4e4dce46e74b130d32cbfdc80a2"
 metafile = true
 
 [[files]]
+file = "mods/living-wind.pw.toml"
+hash = "a9e2b0ccedaff36babb48c0fd10edc0920ddfd57e31844460e861a27696938c4"
+metafile = true
+
+[[files]]
+file = "mods/loconautics-0.1.4BETA.jar"
+hash = "f0e9733e1fa5c95c2386ae9feadab75fc1765caf96d126f8db32f0a2c44f8e9e"
+
+[[files]]
 file = "mods/mcwifipnp.pw.toml"
 hash = "549bd809610dfbf06af02e986e8fc057a4b1f9c1745b0cb8dff6dd175cc2387f"
 metafile = true
@@ -1843,9 +2251,8 @@ hash = "9f18a709b7834e52436d19e5e7fe051fdf1d1d6dad6632ce5415c6f5a707ce74"
 metafile = true
 
 [[files]]
-file = "mods/modernfix.pw.toml"
-hash = "1fae139080953d4ac5c894d72b7a8b205cd998dd347963c8ca295762995b32b8"
-metafile = true
+file = "mods/modernfix-neoforge-5.28.0+mc1.21.1.jar"
+hash = "a2a6c96a5b56a1ab329a6dab1b1ae84eb73942df394201bb53f3904b061d153a"
 
 [[files]]
 file = "mods/modernworldcreation.pw.toml"
@@ -1855,6 +2262,11 @@ metafile = true
 [[files]]
 file = "mods/moreculling.pw.toml"
 hash = "076a251a2d9b2f5f8c08130c4bc3e6e0548474f7022b141b33ffdc093d3f74eb"
+metafile = true
+
+[[files]]
+file = "mods/mossylib.pw.toml"
+hash = "59dcd28bd09687d201c24146ae1352ad1b12cca135611469234728ec5358a18c"
 metafile = true
 
 [[files]]
@@ -1942,7 +2354,7 @@ metafile = true
 
 [[files]]
 file = "mods/rimulib.pw.toml"
-hash = "2a22cbf420928ba6f89da2c81a23393a7d8aa306f77f80262f438217b53daf76"
+hash = "24d32dfedbe8a5e3da15e18b7a9443a29b58b0a4975187c1be9540520379feae"
 metafile = true
 
 [[files]]
@@ -1958,6 +2370,11 @@ metafile = true
 [[files]]
 file = "mods/sable-cool-rain.pw.toml"
 hash = "ed263fca26ef0c6757577818731db3a3aba6371d034bd06cb4c1f7be283b55e7"
+metafile = true
+
+[[files]]
+file = "mods/sable-flowing-fluids-compat.pw.toml"
+hash = "2ab6ec2c2d2b25a1213cb28a3ac86127310434cf6422eecf55f9576f367e5109"
 metafile = true
 
 [[files]]
@@ -1992,17 +2409,22 @@ metafile = true
 
 [[files]]
 file = "mods/sls.pw.toml"
-hash = "6a8e7c5839ca34a5ad2db6e929491ab1427e1fa5e21504af4d06c438f5d62f56"
+hash = "55221c2e417d306181af22851ef4086d168baa982747791f9fb388a86bc03e80"
+metafile = true
+
+[[files]]
+file = "mods/snow-real-magic.pw.toml"
+hash = "9dd47d88ab10416822bb964d7ae8d44e5b3c254c3079e876d6d6a36def332e5b"
 metafile = true
 
 [[files]]
 file = "mods/sodium-extra.pw.toml"
-hash = "bfff2b5c76c93c09a4f24ec353dff03a9f26d491f522c77431d53f71a1b75670"
+hash = "714a9139e5ccec0bb9346f9429d86161706cb7a75eb6f8d8e1c33cd27b3bdf91"
 metafile = true
 
 [[files]]
 file = "mods/sodium.pw.toml"
-hash = "617ec6e9893d59905035a510fe336addd46a97b6fd28fad88b70713ebf8e69e3"
+hash = "64c1b2660d12ddc8f3467896eac87c344b047f73d1f72c683c78fc3437aab3dc"
 metafile = true
 
 [[files]]
@@ -2022,6 +2444,11 @@ metafile = true
 [[files]]
 file = "mods/stellarity.pw.toml"
 hash = "7d1587744062d17afad1ea7b5e70bb5bc616c052c5762a4c822fc05bb364f7b5"
+metafile = true
+
+[[files]]
+file = "mods/strut-your-stuff.pw.toml"
+hash = "be50160d9d37a186eaf955f39f22a4e1a3d76fb4e61c63aaca25fd5ab2124f9e"
 metafile = true
 
 [[files]]
@@ -2055,13 +2482,8 @@ hash = "9ef229d074dd06426e2674d28c0c9f76a16cb5fe59f8af0f2960288cc19432ad"
 metafile = true
 
 [[files]]
-file = "mods/the-shooting-star-addition.pw.toml"
-hash = "5f600ee57911d5861c993ec7bf99d3270aec6f5fcaf79af5f9b9a71eb7fc3423"
-metafile = true
-
-[[files]]
 file = "mods/the-shooting-star-demo.pw.toml"
-hash = "7bf4d245e43beb2222acbd45698aead7cd71125ec4ece213a9d1784d418a9dd3"
+hash = "31bb7c66be0938bdd99bc3d6fee0ce3aaed54406d8b41c37eb7dc79c7ecd87aa"
 metafile = true
 
 [[files]]
@@ -2077,6 +2499,16 @@ metafile = true
 [[files]]
 file = "mods/txnilib.pw.toml"
 hash = "7d7deb14e956b71fe2f9c999acefdb5edbfc264d9c66e5e2fce7c90ee704d05a"
+metafile = true
+
+[[files]]
+file = "mods/veil-bonk.pw.toml"
+hash = "3ca3acc3ab48292b58eadc3b3cc046f6c58f50380ce55c64ec8f34116338d13f"
+metafile = true
+
+[[files]]
+file = "mods/veil-lib.pw.toml"
+hash = "40de00f6ea9aaf794eab1d5008d42926c5666f729f03afb16e7aba17aed54ddd"
 metafile = true
 
 [[files]]

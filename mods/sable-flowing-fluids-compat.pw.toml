@@ -1,0 +1,13 @@
+name = "Sable & Flowing Fluids Compat"
+filename = "sable_flowing_fluids_compat-1.0.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "f8cdfc3ce3cb0b4c14ee5ecaab79aacf0eedffc4"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8676265
+project-id = 1627243
