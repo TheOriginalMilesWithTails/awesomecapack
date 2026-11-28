@@ -2117,6 +2117,11 @@ hash = "92ab1abd1a15ddb0055a0f6a55ddba287a82dcb559b7f31775e4f969d2f996e8"
 metafile = true
 
 [[files]]
+file = "mods/glass-remastered.pw.toml"
+hash = "728e3bdea96b8dc5cbcb6aa3fc02de66965c11169d379cfa4faf816a35fd8d0a"
+metafile = true
+
+[[files]]
 file = "mods/gui-tween.pw.toml"
 hash = "aa73aada374b4fbec59999c5418c21f8b6aa91832e1abace1cd42af8be5a34ca"
 metafile = true
