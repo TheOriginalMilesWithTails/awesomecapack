@@ -2117,6 +2117,11 @@ hash = "728e3bdea96b8dc5cbcb6aa3fc02de66965c11169d379cfa4faf816a35fd8d0a"
 metafile = true
 
 [[files]]
+file = "mods/gravity-control.pw.toml"
+hash = "0e3d7ea71ba8963b3d7126e74cdabc1d2ab828dc263f2e77bd98d03e975e403e"
+metafile = true
+
+[[files]]
 file = "mods/gui-tween.pw.toml"
 hash = "aa73aada374b4fbec59999c5418c21f8b6aa91832e1abace1cd42af8be5a34ca"
 metafile = true

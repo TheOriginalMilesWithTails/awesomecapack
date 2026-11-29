@@ -1,0 +1,13 @@
+name = "Gravity Control"
+filename = "gravitychanger-neoforge-1.21.1-2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "5d4374b310f32907448eb85105c2010dd8eaa94b"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8332712
+project-id = 1255017
