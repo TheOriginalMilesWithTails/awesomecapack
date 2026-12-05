@@ -482,7 +482,7 @@ hash = "91299501c49e2b907439a77189e031842b24c313aca4ac3fc301c34b63e4ae33"
 
 [[files]]
 file = "config/fabric/indigo-renderer.properties"
-hash = "86e93bbd2e6caeb09b902ad19914b303cb0bbb09eaa3c2739fb6cc12ce64fc0b"
+hash = "f8c390051c5aa4cbcee5974b6a6c0b2772e8cc437d138dd98121bee5cab5aa0a"
 
 [[files]]
 file = "config/fancymenu/assets/bg.png"
@@ -626,7 +626,7 @@ hash = "4d3264b58c502afaeca3f44e8d2db0843c54b8ba957afd21a2d450fe10dafefb"
 
 [[files]]
 file = "config/iris.properties"
-hash = "0477fd5255b176718ce880105208fdebaa8594ee5e02c534c83e593c8ce36707"
+hash = "d570105519a12ff3ce1f6286629bdc54c5a9ed6123641473ecb5fb219b76d916"
 
 [[files]]
 file = "config/jade/hide-blocks.json"
@@ -1098,6 +1098,11 @@ hash = "16ba84aa4357c8ca27afc6f92225b94ae4a965dfef3eed9240c3062436e1fd0f"
 metafile = true
 
 [[files]]
+file = "mods/burnt-dynamic-trees.pw.toml"
+hash = "871087c50affa2ebae2e13ed6af44994cfd2c841dcf26ed6a7041b2bea55459f"
+metafile = true
+
+[[files]]
 file = "mods/burnt.pw.toml"
 hash = "699d2b69d2a788e797a2ca9bd4e27f273fe416f183cc58a0e3df5a9fa7ea9800"
 metafile = true
@@ -1268,8 +1273,33 @@ hash = "06c5a874ac690e50f58a517836e71b80909fcd7d244abd498ca1c403f15f2282"
 metafile = true
 
 [[files]]
+file = "mods/dynamic-crosshair.pw.toml"
+hash = "0e78b65907acf67e72c78165f55b846cdc475520837d555a1f156874422da5f7"
+metafile = true
+
+[[files]]
 file = "mods/dynamic-fps.pw.toml"
 hash = "e2a3aca8101a179153b92e99000a10d06e4b5d285d358fbe457a53690d12dab5"
+metafile = true
+
+[[files]]
+file = "mods/dynamic-trees-terralith.pw.toml"
+hash = "83402557610741e3750f40b2633f20bf89a18ead8b0976799cbc6795ae4e99f0"
+metafile = true
+
+[[files]]
+file = "mods/dynamictrees-vanillabackport.pw.toml"
+hash = "61d316adf12a523a4bde3dd12a17513b67d6f18bbd71f78b65c77f99ca26cf20"
+metafile = true
+
+[[files]]
+file = "mods/dynamictrees.pw.toml"
+hash = "08f23739d39ff4f6a7a30b0f13dabb867e058282c2d95f505e37601cd9c517f0"
+metafile = true
+
+[[files]]
+file = "mods/dynamictreesplus.pw.toml"
+hash = "ffb2957e5b461f8c165ee3873e541081f3478ed211eed6a00b801cdc28e81263"
 metafile = true
 
 [[files]]
@@ -1359,11 +1389,6 @@ hash = "081dd9f977b3403d045085d30ecdd0d7064b0042e6b055636c2f119ce8b86936"
 metafile = true
 
 [[files]]
-file = "mods/immersive-tree-chop.pw.toml"
-hash = "4c8de4f7cc5b59aa54eab95988e23505ccf4c8a5cb580ad2df1295bc94a43d75"
-metafile = true
-
-[[files]]
 file = "mods/interiors.pw.toml"
 hash = "f1cec80f06a6bb696ff7250c273e328519944adb6b677dcd2476b428ede02e4e"
 metafile = true
@@ -1371,6 +1396,11 @@ metafile = true
 [[files]]
 file = "mods/irisshaders.pw.toml"
 hash = "763ed0c115b2b9a1e37e38cb153748c9c3f3c31869fd3d56acfaad54c63e78af"
+metafile = true
+
+[[files]]
+file = "mods/isleweaver.pw.toml"
+hash = "b70c3180f51a7354fa96e9f4d63c8544d4fa0eeedfb17b91664de1c2c8ac292e"
 metafile = true
 
 [[files]]
@@ -1479,6 +1509,11 @@ metafile = true
 [[files]]
 file = "mods/pehkui.pw.toml"
 hash = "b850686e2fcbc612e5d5436be35ac9c48f33b37ae92aa7f268cf409076323be0"
+metafile = true
+
+[[files]]
+file = "mods/platform.pw.toml"
+hash = "529739eddc795f4dec97e0bbd1eda3f03112945e7686368e384dd8ea09d4e1d0"
 metafile = true
 
 [[files]]
@@ -1630,6 +1665,11 @@ hash = "733575a2b28fda4b302496783cbdbb4212cfe6d21324e9dc2bd4d1f9abedb009"
 metafile = true
 
 [[files]]
+file = "mods/vanillabackport.pw.toml"
+hash = "0cca3b8902efba386b8883fba95f87f336b2dd85a69bc9230cdd8c7eaae999f3"
+metafile = true
+
+[[files]]
 file = "mods/wakes-reforged.pw.toml"
 hash = "b73faa408a975d34fc050005b5d019c7b2331e651267832a952bd79bc571954f"
 metafile = true
@@ -1642,6 +1682,16 @@ metafile = true
 [[files]]
 file = "mods/yacl.pw.toml"
 hash = "492daa3391b6079b541685db276007b286774bab3b9881505127b7aef6b3f16c"
+metafile = true
+
+[[files]]
+file = "mods/yungs-api-neoforge.pw.toml"
+hash = "a7f7162205a99fed65c2191907c00ee6a5f8a8a87cfd661e8d3829ebe346306f"
+metafile = true
+
+[[files]]
+file = "mods/yungs-better-end-island-neoforge.pw.toml"
+hash = "37417dc78726d2d6c01da523ef791c73ce752bb163965270ecec29ee1af54a0d"
 metafile = true
 
 [[files]]

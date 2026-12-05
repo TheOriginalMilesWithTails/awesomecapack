@@ -1,0 +1,13 @@
+name = "Dynamic Trees - VanillaBackport"
+filename = "dtvanillabackport-1.21.1-2.0.0h.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "a27e37790b4d17ffe7cfc23db6328ea1df5fdd6b"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9826089
+project-id = 1589710
