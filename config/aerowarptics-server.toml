@@ -8,16 +8,27 @@
 	# Default: 2000000.0
 	# Range: 1.0 ~ 1.0E9
 	maximumWarpDistance = 2000000.0
+	#How far a warp into another dimension counts as, in blocks, whatever the real positions.
+	#It is priced, range-checked and spun up for exactly like a jump of this length, so a drive
+	#whose tier cannot reach this far cannot leave its dimension either. Only used when
+	#permissions.allowCrossDimensionWarp is on and Dimensional Sable is installed.
+	# Default: 1000.0
+	# Range: 0.0 ~ 1000000.0
+	crossDimensionDistance = 1000.0
 
 #Warp cost is a fraction of a full drive charge.
 #cost = baseWarpCost + distance * distanceMultiplier + (mass / massReference) * sizeMultiplier
-#then divided by the tier's costEfficiency.
+#then divided by the tier's costEfficiency. distanceMultiplier can be lower for a tier with a
+#long range; see its own comment.
 [cost]
 	#Flat cost of opening a rift at all.
 	# Default: 0.2
 	# Range: 0.0 ~ 1.0
 	baseWarpCost = 0.2
-	#Additional cost per block of travel.
+	#Additional cost per block of travel, at most. A drive tier whose maximumRange is further
+	#than a full charge would carry a ship at this price pays less per block: just little enough
+	#that a ship weighing massReference reaches the tier's whole range on one full charge.
+	#To hold a tier short of that, lower its maximumRange instead.
 	# Default: 4.0E-5
 	# Range: 0.0 ~ 1.0
 	distanceMultiplier = 4.0E-5
@@ -32,11 +43,19 @@
 
 #How the exit point is chosen once the rift opens.
 [arrival]
-	#Blocks of daylight left between the anchor and the airship's underside.
+	#Blocks of daylight left between the anchor and the airship's underside, unless the
+	#anchor or Rift Probe says otherwise. Each of those carries its own arrival height,
+	#which a player can adjust; this is the height a new one starts at, and the height
+	#used by anything saved before arrival heights were adjustable and by Rift Beacons.
 	#The search starts here and climbs, so an airship never materialises sitting on its anchor.
 	# Default: 6.0
 	# Range: 0.0 ~ 256.0
 	arrivalGroundBuffer = 6.0
+	#Highest arrival height a player may set on a Warp Anchor or a Rift Probe, in blocks.
+	#Heights already set above this are lowered to it when a warp is planned.
+	# Default: 128
+	# Range: 0 ~ 1024
+	maxArrivalHeight = 128
 	#Horizontal radius, in blocks, searched around an anchor for a clear arrival volume.
 	# Default: 48
 	# Range: 0 ~ 512
@@ -67,14 +86,62 @@
 	# Default: 4000000
 	# Range: 4096 ~ 64000000
 	maxArrivalBlockChecks = 4000000
-	#Keep an assembled airship carrying a Rift Drive - and any ground it warps onto -
-	#loaded, so a ship can jump into unloaded wilderness and simply stay there. While
-	#the drive ticks it renews a self-expiring claim over the hull's footprint and its
-	#own plot chunk; a claim that must be renewed cannot leak, so the ground lets go on
-	#its own within half a minute of the drive going quiet (the ship disassembled, the
-	#drive broken). This is what makes a warp to an unattended anchor safe rather than a
-	#way to lose a ship. Turn it off to let drive-bearing ships unload like any other
-	#build - in which case consider turning requireLoadedArrival back on.
+	#Block-check allowance per block of hull volume, which is what ties the budget
+	#to the ship rather than to a flat number.
+	#
+	#A large hull legitimately has to prove a large volume clear, and a fixed budget
+	#quietly turned that into a size limit: past a certain hull the check ran out
+	#before it finished, and an unproven volume is refused. Scaling the allowance
+	#with the hull means a big ship gets a big allowance, while a skiff still cannot
+	#run away with the server. maxArrivalBlockChecks remains the hard ceiling.
+	#
+	#Only sections that could actually hold something solid are ever read, so this
+	#is rarely approached: water, kelp and grass are dismissed a whole section at a
+	#time without reading a block.
+	# Default: 8.0
+	# Range: 0.25 ~ 256.0
+	arrivalBlockCheckScale = 8.0
+	#Most chunk columns one warp may load or hold for any single purpose: the ground
+	#an arrival is checked against, the landing held for the flight, the corridor
+	#held behind it, and the landing loaded ahead of time while the drive spins up.
+	#
+	#This used to be a flat 1024 hidden in the code, and a hull past roughly four
+	#hundred blocks could not prove any landing clear at all - every candidate asked
+	#for more ground than that, every one was refused, and the warp reported nowhere
+	#to arrive. An arrival that needs more than this is now refused straight away with
+	#its own reason rather than after trying four thousand places.
+	#
+	#Chunks are loaded in the background during spin-up, so raising this mostly costs
+	#memory while a large ship is in flight, not a stalled server.
+	# Default: 4096
+	# Range: 256 ~ 65536
+	maxArrivalChunks = 4096
+	#How long a fully spun-up drive waits for its landing to finish loading before it
+	#opens the rift anyway, in ticks.
+	#
+	#The landing is claimed the moment a drive starts spinning up, so the ground the
+	#arrival check reads loads in the background. Normally it is ready long before the
+	#drive is. Ground nobody has ever visited has to be generated first, and a large
+	#hull can need hundreds of chunks of it: the drive holds at full spin until they
+	#are ready rather than making the server generate them all in one tick. After
+	#this long it stops waiting and loads whatever is left the old way. 0 never waits.
+	# Default: 600
+	# Range: 0 ~ 12000
+	arrivalPreloadTimeoutTicks = 600
+	#Keep an assembled airship carrying a Rift Drive loaded wherever it is left, so a ship
+	#can jump into unloaded wilderness and simply stay there. The drive holds its ship with
+	#Sable's own force-load ticket, which Sable saves with the world: an unattended ship
+	#parked in the wild is reloaded and still there after a server restart. The hold is
+	#renewed by the drive and lapses by itself if the drive is gone, so it cannot outlive
+	#the ship. An unmanned ship that wanders more than loading.residencyRoamLimit from
+	#where it was left is let go rather than followed.
+	#
+	#This is separate from the hold every warp takes on its ship for the length of the
+	#warp, which is always on: that is what stops a ship landing on ground nothing holds
+	#and being unloaded out from under its own arrival.
+	#
+	#Turn this off to let drive-bearing ships unload like any other build once a warp is
+	#over - in which case consider turning requireLoadedArrival back on.
 	keepAirshipsLoaded = true
 	#Refuse a warp whose landing zone will not stay loaded on its own once the arrival
 	#ticket lapses - i.e. no player stands within view and no force-loaded region
@@ -85,11 +152,80 @@
 	#unattended anchors forbidden rather than kept loaded.
 	requireLoadedArrival = false
 
+#What the mod loads, and when. Nothing here is an always-on chunk loader: each
+#setting loads ground only while something is being done with it - a pilot looking
+#at a map, a beacon calling a ship, items flowing through a chute - and lets it go
+#by itself a few seconds after that stops. See /aerowarptics holds list.
+[loading]
+	#How far, in blocks, an unmanned ship held by keepAirshipsLoaded may drift from where
+	#it was left before it is let go. A hold that followed a ship anywhere would load and
+	#generate country the whole length of an unmanned course. A ship let go is saved
+	#wherever it stops, not lost, and is held again once it comes to rest.
+	# Default: 256
+	# Range: 16 ~ 100000
+	residencyRoamLimit = 256
+	#Load the ground round a Warp Anchor while a player is looking at it on an Astrolabe,
+	#so the chart can show a map of somewhere nobody is standing. Held for about thirty
+	#seconds, one anchor per player at a time. Off, an anchor in unloaded ground shows no
+	#map until someone goes there.
+	astrolabeLoadsPreviews = true
+	#Let a Rift Beacon call a ship that is not loaded. The ground the ship was last seen
+	#over is loaded until it comes back, and the summon goes ahead as soon as it does;
+	#from then on the warp holds the ship itself. Only ships whose drive has run since
+	#this version was installed can be found this way.
+	beaconReachesShips = true
+	#How long a beacon waits for an unloaded ship to come back before giving up, in ticks.
+	# Default: 600
+	# Range: 100 ~ 6000
+	summonReachTimeoutTicks = 600
+	#Let a Rift Chute load its partner while items are flowing into it. The partner's
+	#chunk - or the ship it is aboard - is held for as long as items keep coming, and lets
+	#go by itself about fifteen seconds after they stop. Off, a chute whose partner is not
+	#loaded refuses items until somebody goes there.
+	chutesHoldPartners = true
+
 #The flight through the rift: the run at the entry aperture, the passage
 #through it, and the run out of the far one. The corridor is flown inside the
 #entry aperture rather than anywhere else, so it needs no settings of its own -
-#how long it lasts comes from the drive's tier.
+#how long it lasts comes from the drive's tier, and from how far the jump goes
+#only if warpTimeScaling says so.
 [flight]
+	#Prove the WHOLE departure corridor clear before opening the rift, and refuse the
+	#warp at the mooring if anything stands anywhere in it.
+	#
+	#Off by default, because as a gate it scaled badly: the volume to prove grows with
+	#the hull, and past a certain size a ship could not be cleared at all - refused on
+	#every attempt, over open water, with no block anywhere near it. A check that says
+	#no to every large vessel is not protecting them from anything.
+	#
+	#What still runs unconditionally is the bow guard: the hull's own path through open
+	#air on its way to the aperture, tested at the bare hull with no padding. That is
+	#the case that actually ejects a ship - driving into a hillside directly ahead -
+	#and it costs the same for a flying city as for a skiff. Beyond the bow, the pilot
+	#is flying the ship.
+	#
+	#Turn this on for the old strict behaviour. It refuses more, including warps that
+	#would have been fine, and the refusals get more likely the larger the ship.
+	#/aerowarptics warp clearance draws what it tests either way.
+	requireClearLaunch = false
+	#Blocks the hull travels during the corridor run, on top of the passage that
+	#swallowed it. Zero holds the ship still inside the throat for the duration.
+	#
+	#The corridor is a fold in space, not a distance: once the aperture has taken the
+	#hull bow to stern, every further block flown is real world space that has to be
+	#proven clear, kept chunk-resident, and hidden behind a correspondingly deeper
+	#throat. It used to run for the whole corridor phase at passage speed, which on a
+	#long hull meant flying two and a half ship-lengths through terrain nobody can
+	#see, purely so the ship's motion never changed. That is the single largest cost
+	#in a warp and it buys nothing: the hull is inside the throat throughout.
+	#
+	#Raise it if you want the crew to see movement out of the throat. The speed is
+	#this distance spread over the tier's corridor ticks, so the run stays smooth
+	#however long the tier holds the corridor open, and the cost no longer grows with
+	#the size of the ship.
+	# Default: 0.0
+	# Range: 0.0 ~ 512.0
+	corridorDrift = 0.0
 	#Blocks between the bow and the entry rift, on top of half the hull's length.
 	# Default: 24.0
 	# Range: 4.0 ~ 512.0
@@ -136,6 +272,65 @@
 	# Default: 48.0
 	# Range: 4.0 ~ 4096.0
 	maxCommandedSpeed = 48.0
+	#Hold the hull at the attitude it launched at for the whole of a warp.
+	#Sable's sails and other lift blocks push on a hull in proportion to its speed,
+	#and a warp flies it far faster than it ever flies itself, so a hull whose lift
+	#blocks are not balanced about its centre of mass is twisted out of true on the
+	#way through and comes out of the far rift tilted. Turn off only to see what the
+	#physics would do on its own.
+	holdAttitude = true
+	#Whether a warp lasts longer the further it goes, and on what curve.
+	#
+	#NONE: it does not. Every warp lasts its drive's own drives.<tier>.warpTicks in the
+	#corridor, however far it reaches. This is how the mod has always behaved.
+	#LINEAR: the same extra for every kilometre, without end.
+	#SQUARE_ROOT: four times as far adds twice the extra.
+	#LOGARITHMIC: the same extra each time the distance doubles - the gentlest on long hauls.
+	#
+	#Only the time in the corridor stretches; the run at the rift and the run out are
+	#sized from the ship. A warp into another dimension counts as range.crossDimensionDistance
+	#long. Every ship in a fold through one rift takes the flagship's time.
+	#Allowed Values: NONE, LINEAR, SQUARE_ROOT, LOGARITHMIC
+	warpTimeScaling = "NONE"
+	#How much longer distance makes a warp, when warpTimeScaling is not NONE: the share
+	#of the drive's warpTicks that one kilometre adds. At 0.25, a jump of one kilometre
+	#lasts a quarter longer than the drive's own time on any curve. On LINEAR, four
+	#kilometres doubles it and forty makes it eleven times as long; on SQUARE_ROOT forty
+	#kilometres is about two and a half times; on LOGARITHMIC, about two and a third.
+	#0 is the same as NONE.
+	# Default: 0.25
+	# Range: 0.0 ~ 1000.0
+	warpTimeMultiplier = 0.25
+	#The longest, in ticks, scaling may make any warp's time in the corridor. 1200 is a
+	#minute. A drive whose own warpTicks is already longer than this keeps its own.
+	#The ship is held loaded and its landing kept ready for as long as the warp lasts,
+	#and a Rift Modulator or Rift Coupler is charged its upkeep for all of it.
+	# Default: 1200
+	# Range: 5 ~ 72000
+	warpTimeLimitTicks = 1200
+
+#Free cruise: a drive set to Free Cruise flies the ship through the world along its
+#bow, at a speed set by the strength of its redstone signal. Top speed is per tier,
+#under drives.<tier>.cruiseSpeed.
+[cruise]
+	#Ticks a cruise takes to build from a standstill to full speed.
+	# Default: 120
+	# Range: 1 ~ 12000
+	accelerationTicks = 120
+	#Ticks a cruise takes to brake from full speed to a standstill. This is also how
+	#hard a cruise brakes for terrain ahead, so the ship keeps whatever distance this
+	#needs between itself and anything in front of it: lower means it can run closer
+	#to hills and ground that has not loaded yet before slowing down.
+	# Default: 40
+	# Range: 1 ~ 12000
+	brakingTicks = 40
+	#Most blocks a cruising ship may read on one look ahead, every four ticks. A ship
+	#that runs out treats the rest as unseen and slows to match, so a very large hull
+	#skimming dense terrain cruises more slowly rather than costing the server more.
+	#Open sky costs almost nothing: whole empty chunk sections are skipped unread.
+	# Default: 200000
+	# Range: 1000 ~ 10000000
+	sensorBudget = 200000
 
 #Who may use drives and anchors.
 [permissions]
@@ -144,15 +339,32 @@
 	#Cartography Table, so wiring a drive up grants no access the person who set
 	#the course did not already have. Turn this off to require a hand on a control.
 	allowRedstoneInitiation = true
-	#Allow warping to anchors in other dimensions.
-	#Sable sub-levels are bound to the plot grid of a single ServerLevel and expose no API for
-	#moving one between dimensions, so this stays false unless an extension registers a handler
-	#with CrossDimensionWarp.setHandler.
+	#Allow warping to anchors, and to a Rift Probe's scans, in other dimensions. Off by default,
+	#and experimental.
+	#Needs the Dimensional Sable mod installed on the server as well; without it this does nothing.
+	#Sable keeps a ship in one dimension, so Dimensional Sable rebuilds the whole vessel in the
+	#other one, at the moment it passes through the fold. That takes a noticeable tick on a very
+	#large ship. Propellers and other contraptions on bearings are taken apart for the crossing,
+	#and bearings that were running put them back together on arrival; pistons, pulleys and
+	#gantries are left as blocks. Rift Gates stay in their own dimension; which dimensions a
+	#Rift Probe may scan is probe.probeDimensions.
 	allowCrossDimensionWarp = false
 	#Allow anchors that anybody may warp to.
 	allowPublicAnchors = true
 	#Allow anchors restricted to their owner.
 	allowPrivateAnchors = true
+	#Allow networks: named groups of players who share Warp Anchors and Rift Gates set to
+	#Network access. Off, no machine can be put on a network, and one already set to Network
+	#access is open to its owner alone.
+	allowAnchorNetworks = true
+	#Most networks a single player may own. 0 disables the limit. Operators are not held to it.
+	# Default: 16
+	# Range: 0 ~ 10000
+	maxNetworksPerPlayer = 16
+	#Most players one network may hold, its owner included.
+	# Default: 64
+	# Range: 1 ~ 256
+	maxNetworkMembers = 64
 	#Require the initiating player to be standing on the airship that is about to warp.
 	requirePlayerAboard = true
 	#Maximum distance, in blocks, between the player and the Rift Drive they are commanding.
@@ -211,10 +423,73 @@
 	# Default: 40
 	# Range: 5 ~ 600
 	gateDialTicks = 40
+	#Ticks a player spends in passage between walking into a gate and coming out of
+	#the far one. They are put at the far gate at once, and for this long cannot be
+	#hurt, targeted, knocked about or seen, and cannot move, while their own client
+	#draws the passage over their view - which is also what hides the far side
+	#loading in. A vehicle with a crew aboard is held still at the far gate for as
+	#long. Mobs, items and empty vehicles are never held. 0 makes every crossing
+	#instant, as gates were before passages.
+	# Default: 60
+	# Range: 0 ~ 200
+	gatePassageTicks = 60
 	#Maximum number of Rift Gates a single player may own. 0 disables the limit.
 	# Default: 0
 	# Range: 0 ~ 10000
 	maxGatesPerPlayer = 0
+
+	#Rail gates: Create track run into a Rift Gate comes out of the gate it is routed to,
+	#through a short corridor in the Rift Corridor dimension. A train that reaches a closed gate
+	#waits there and the gate dials for it, paying as a dial does.
+	[gates.rail]
+		#Whether track run into a Rift Gate becomes a rail lane at all.
+		enabled = true
+		#Whether a gate may be routed to a gate in another dimension. Trains go through such a
+		#route; people and vehicles walking up to the gate still cannot.
+		allowCrossDimension = true
+		#Length of each lane's corridor, in blocks. 0 works it out from Create's longest train
+		#(maxAssemblyLength) plus 32, which is the least that lets every carriage Create can build
+		#leave one gate before it reaches the other. A larger figure is a longer ride in the void.
+		#Only new lanes are laid at a new length.
+		# Default: 0
+		# Range: 0 ~ 1024
+		corridorLength = 0
+		#Ticks a gate that opened for a train stays open after the last one is through, so a
+		#second train close behind does not pay to open it again.
+		# Default: 60
+		# Range: 0 ~ 1200
+		lingerTicks = 60
+		#Ticks between a waiting train's attempts to have a gate dial for it, when the gate
+		#refused - not enough essence or rotation, or the far gate busy.
+		# Default: 40
+		# Range: 5 ~ 1200
+		retryTicks = 40
+		#Most rail lanes one gate may have running into it.
+		# Default: 8
+		# Range: 1 ~ 64
+		maxLanesPerGate = 8
+		#Ticks anything may stand still in the Rift Corridor before the corridor puts it right: a
+		#player off a train is put back at the gate they came through, and a train with nothing
+		#driving it is sent on out the way it was going. Create lifts a rider off and puts them
+		#back as a carriage crosses, so this is not zero.
+		# Default: 60
+		# Range: 10 ~ 6000
+		rescueGraceTicks = 60
+		#Ticks a player who steps into the Rift Corridor through a gate's own opening may stay
+		#there before the corridor puts them back where they came in. Right-clicking a gate that
+		#has track run into it is the way in - a door for getting at a train that has stopped in a
+		#corridor - and right-clicking the mouth at either end is the way out again. Their time
+		#left is counted down on their own view, and standing on a train does not spend it.
+		#Default is three minutes.
+		# Default: 3600
+		# Range: 100 ~ 72000
+		visitTicks = 3600
+		#How far ahead, in blocks, a scheduled train whose path runs through a gate asks it to
+		#dial, so that the gate is open when it gets there instead of stopping it dead. 0 waits
+		#until the train is at the gate.
+		# Default: 96
+		# Range: 0 ~ 1024
+		preDialDistance = 96
 
 #Rift Probes: soundings thrown at ground nobody has stood on.
 [probe]
@@ -227,6 +502,13 @@
 	# Default: 0.35
 	# Range: 0.0 ~ 100.0
 	probeCostPerBlock = 0.35
+	#Rift Essence, in millibuckets, a Rift Probe holds. 0 leaves it unlimited: a probe
+	#keeps whatever is piped in. A probe always has room for its longest sounding, so a
+	#figure below that cost is raised to it rather than leaving a range nobody can pay for.
+	#Lowering this spills nothing; a probe holding more just takes no more until it is used.
+	# Default: 0
+	# Range: > 0
+	probeEssenceBuffer = 0
 	#Closest a sounding may be thrown, in blocks. Below this a probe is only
 	#surveying ground the ship could already see.
 	# Default: 512
@@ -234,9 +516,9 @@
 	probeMinimumRange = 512
 	#Furthest a sounding may be thrown, in blocks. A probe is still bounded by the
 	#drive's own range when the course is actually flown.
-	# Default: 24000
+	# Default: 100000
 	# Range: 32 ~ 10000000
-	probeMaximumRange = 24000
+	probeMaximumRange = 100000
 	#Shortest a sounding takes. The wait is the server bringing that ground into
 	#being, so this is a floor on it rather than a delay for its own sake.
 	# Default: 60
@@ -247,6 +529,14 @@
 	# Default: 400
 	# Range: 20 ~ 72000
 	probeTimeoutTicks = 400
+	#Dimensions a Rift Probe may scan besides the one it is in, chosen on its panel.
+	#Only used when permissions.allowCrossDimensionWarp is on and Dimensional Sable is
+	#installed, since a scan of somewhere no ship can be sent is essence spent on nothing.
+	#A probe reaches a dimension nobody has had to walk into first, so this lists the
+	#vanilla three rather than everything: add a mod's dimension by its id, or "*" for
+	#every dimension the server has - which includes the ones mods keep for themselves.
+	#Empty keeps every probe to its own dimension.
+	probeDimensions = ["minecraft:overworld", "minecraft:the_nether", "minecraft:the_end"]
 
 #Rift Chutes: belt-fed holes in space that hand items to another chute.
 [chute]
@@ -278,6 +568,202 @@
 	# Range: 1 ~ 1200
 	modulatorUpkeepInterval = 20
 
+#Rift Couplers and flotillas: several ships folding together behind one
+#flagship. How many escorts a flagship may lead is per drive tier, under drives.
+[flotilla]
+	#How far an escort may stray from its slot, in blocks, and still count as in station.
+	#Slots are kept at least twice this apart, beyond the ships' own size, so two escorts
+	#each keeping station can never touch.
+	# Default: 6.0
+	# Range: 1.0 ~ 64.0
+	stationTolerance = 6.0
+	#How close a flagship has to be, in blocks, to be offered to an escort taking station.
+	# Default: 256
+	# Range: 16 ~ 4096
+	takeStationRange = 256
+	#How far from its flagship an escort's slot may be, in blocks.
+	# Default: 192
+	# Range: 16 ~ 2048
+	formationReach = 192
+	#Ticks an escort must hold station, charged, after stations are sounded before its
+	#drive has matched the flagship's. Any slip starts it again.
+	# Default: 60
+	# Range: 1 ~ 1200
+	harmoniseTicks = 60
+	#Ticks of countdown between the flagship's drive reaching full spin and the fold.
+	#An escort that drifts out of station during it is shaken loose.
+	# Default: 100
+	# Range: 20 ~ 1200
+	foldCountdownTicks = 100
+	#Ticks between one escort's rift and the next, front to back, as the fleet goes.
+	# Default: 4
+	# Range: 0 ~ 40
+	rippleTicks = 4
+	#How much dearer a fold is than flying alone. Each drive pays for its own mass times
+	#(fleet mass / heaviest ship) ^ (this - 1). 1 is no dearer than flying alone; at the
+	#default 1.5 two equal ships each pay 1.41 times, four pay twice and eight 2.83 times.
+	# Default: 1.5
+	# Range: 1.0 ~ 3.0
+	flotillaMassExponent = 1.5
+	#Rift Essence, in millibuckets, a flagship's coupler spends per escort every upkeep
+	#interval of a fold. The whole fold's worth must be in the tank before it can start.
+	#0 runs on nothing.
+	# Default: 4
+	# Range: 0 ~ 10000
+	couplerUpkeepCost = 4
+	#Ticks between the coupler's upkeep charges. Twenty is once a second.
+	# Default: 20
+	# Range: 1 ~ 1200
+	couplerUpkeepInterval = 20
+	#Ticks a shaken-loose escort arrives after the rest of the fleet.
+	# Default: 60
+	# Range: 0 ~ 1200
+	wakeEchoDelayTicks = 60
+	#Nearest a shaken-loose escort is thrown from its slot, in blocks, beyond its own size.
+	# Default: 12
+	# Range: 0 ~ 512
+	wakeEchoMinOffset = 12
+	#Furthest a shaken-loose escort is thrown from its slot, in blocks, beyond its own size.
+	#If nowhere in that ring is clear it comes out in its own slot.
+	# Default: 48
+	# Range: 0 ~ 1024
+	wakeEchoMaxOffset = 48
+	#Ticks between looks at the escorts' slots at the far end while stations are sounded.
+	#Only ground already loaded is read; sounding stations starts it loading.
+	# Default: 40
+	# Range: 10 ~ 1200
+	slotSurveyInterval = 40
+
+#Spatial Stabilisers: Rift Drive modules that cushion an airship against sharp
+#changes in its motion while they have a redstone signal. They stand down while
+#the drive is flying a warp, and one stabiliser per ship does the work - more
+#aboard do not stack.
+[stabiliser]
+	#Share of each tick's change in the ship's motion the stabiliser absorbs.
+	#0.75 lets a quarter through, so a ship responds to its balloons and propellers as
+	#though it were four times heavier. Capped below 1, where it would never move again.
+	# Default: 0.75
+	# Range: 0.0 ~ 0.95
+	stabiliserCushion = 0.75
+	#Share of the ship's remaining motion bled away each tick while cushioning.
+	#This is what makes a steady push - burners left on - settle at a gentler speed
+	#instead of merely reaching the same one later. 0 cushions without slowing.
+	# Default: 0.02
+	# Range: 0.0 ~ 0.5
+	stabiliserSettle = 0.02
+	#A change in speed bigger than this, in blocks per tick, within a single tick is
+	#read as a collision and left alone. Cushioning an impact would push the ship
+	#back into whatever it hit. Balloons and propellers never come close.
+	# Default: 0.25
+	# Range: 0.001 ~ 48.0
+	stabiliserJoltLimit = 0.25
+	#The same for turning, in radians per tick: a sharper change in spin than this
+	#within one tick is read as a collision and left alone.
+	# Default: 0.05
+	# Range: 1.0E-4 ~ 6.3
+	stabiliserSpinJoltLimit = 0.05
+
+#Cooling: what shortens a Rift Drive's cooldown after a warp. A Cooling Vent set
+#against a drive and turned by a shaft carries the heat out as steam; a block of ice
+#against it does a little of the same with nothing to turn. What counts is fixed as
+#the warp completes, and applies on top of a Rift Storm's own share.
+[cooling]
+	#Create stress units a Cooling Vent consumes per RPM. A vent backed straight onto
+	#its drive turns at the drive's speed, so this is multiplied by that; fed from a
+	#shaft of its own it can be run as slowly as ventMinimumRpm.
+	# Default: 4.0
+	# Range: 0.0 ~ 4096.0
+	ventStressImpact = 4.0
+	#Rotational speed below which a Cooling Vent carries nothing out.
+	# Default: 32
+	# Range: 1 ~ 256
+	ventMinimumRpm = 32
+	#Fraction of a drive's cooldown one turning Cooling Vent leaves. 0.5 halves it,
+	#and each further vent takes the same share of what the last one left; 1 makes
+	#vents do nothing.
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	ventCooldownMultiplier = 0.5
+	#Fraction of a drive's cooldown one block of ice against it leaves. 0.9 takes a
+	#tenth off. Any block in the aerowarptics:drive_coolant tag counts, which is every
+	#kind of ice unless a data pack says otherwise; it is not used up.
+	# Default: 0.9
+	# Range: 0.0 ~ 1.0
+	iceCooldownMultiplier = 0.9
+	#The most coolers one drive takes any good from, vents and ice together. Vents are
+	#counted first and ice fills what room they leave, so four vents leave a sixteenth
+	#of a cooldown and four blocks of ice about two thirds. 0 switches cooling off.
+	# Default: 4
+	# Range: 0 ~ 16
+	mostCoolers = 4
+
+#Rift Bonds: blocks that mark the loose sections of one ship, so that a warp takes
+#all of them. A bond is not a joint and holds nothing together in ordinary flight.
+[bonds]
+	#Furthest apart, in blocks, two Rift Bonds tuned alike may be and still count as one
+	#ship. Measured from block to block. Past this a section is left behind, which is
+	#what stops a bond forgotten on a distant wreck from having it dragged along.
+	# Default: 256.0
+	# Range: 8.0 ~ 4096.0
+	bondReach = 256.0
+
+#Berths: blocks that mark out a slip at a Warp Anchor's station. A ship warping to
+#that anchor is given a free berth it fits, turned to it, and held there.
+[berth]
+	#Whether berths do anything. Off, every anchor is an ordinary anchor again, no ship is
+	#held or drawn in, and ships already moored are let go.
+	berthEnabled = true
+	#Furthest, in blocks, a berth may be from the Warp Anchor it belongs to.
+	# Default: 128
+	# Range: 8 ~ 1024
+	linkReach = 128
+	#The most berths one anchor's station may have.
+	# Default: 16
+	# Range: 1 ~ 128
+	maxPerAnchor = 16
+	#The longest a slip may be set, in blocks.
+	# Default: 256
+	# Range: 3 ~ 512
+	maxLength = 256
+	#The widest a slip may be set, in blocks.
+	# Default: 128
+	# Range: 3 ~ 512
+	maxWidth = 128
+	#The tallest a slip may be set, in blocks.
+	# Default: 128
+	# Range: 3 ~ 512
+	maxHeight = 128
+	#The fastest a ship flown into a slip by hand may be going and still be caught, in
+	#blocks a second. A ship flying through faster than this is not parking.
+	# Default: 3.0
+	# Range: 0.1 ~ 40.0
+	captureSpeed = 3.0
+	#Whether a berth keeps the ship it holds loaded with nobody near. Off, a moored ship
+	#is filed away by Sable like any other left alone, and comes back when somebody does.
+	keepMooredLoaded = true
+	#Ticks a berth stays reserved past the moment its ship is due, before a warp that
+	#never arrived stops holding the slip. Twenty is one second.
+	# Default: 600
+	# Range: 20 ~ 12000
+	reserveMarginTicks = 600
+
+#Spatial Wave Detectors: redstone sources that pulse when a ship finishes a warp
+#or something steps out of a Rift Gate nearby. Each detector's own range is set on
+#the block with Create's value box; these bound it and time the pulse.
+[detector]
+	#Furthest any detector may listen, in blocks. A detector set further than this
+	#is pulled back to it. Range costs nothing to run - arrivals are announced, not
+	#searched for - so this is a gameplay limit on spying across the map, not a
+	#performance one.
+	# Default: 256
+	# Range: 1 ~ 256
+	detectorMaxRange = 256
+	#Ticks a detector's signal lasts after an arrival. Twenty is one second.
+	#Another arrival during a pulse starts it again rather than stacking.
+	# Default: 20
+	# Range: 2 ~ 1200
+	detectorPulseTicks = 20
+
 #Rift Beacons: hand-held summons for a ship you are not standing on.
 [beacon]
 	#Ticks before a beacon may be used again, successful or not.
@@ -300,6 +786,21 @@
 	# Default: 128
 	# Range: 8 ~ 512
 	beaconAimRange = 128
+
+#Emergency Buttons: a covered button bound to one drive that stops its warp.
+[emergencyButton]
+	#Ticks an Emergency Button's glass cover stays up before it drops shut again.
+	#The cover is lifted with one click and the button pressed with the next, so this is
+	#how long somebody has to make up their mind.
+	# Default: 100
+	# Range: 10 ~ 1200
+	emergencyLidTicks = 100
+	#Ticks an emergency stop takes to bring a moving ship to rest: one coming out of the
+	#far rift, or one cruising. Shorter is a harder stop - the deck feels every tick of it,
+	#and anybody not seated feels it more.
+	# Default: 10
+	# Range: 1 ~ 200
+	emergencyBrakeTicks = 10
 
 #What happens when a warp cannot complete.
 [failure]
@@ -353,32 +854,647 @@
 	# Range: 1 ~ 32
 	siphonRadius = 6
 
+#Rift Storms: rare weather in which space is already coming apart. While one
+#rages, a Rift Drive's cooldown after a warp is shortened, and every drive's exit
+#is as unsure as a Singularity's - the Singularity's own instability is added on
+#top of the drive's. Storms rage in every dimension with a sky and no ceiling,
+#freeze with the doWeatherCycle gamerule like the rain does, and can be started
+#with /weather rift_storm and ended with /weather clear.
+[riftStorm]
+	#Let Rift Storms arrive on their own. Off, they only happen when commanded.
+	naturalStorms = true
+	#Fewest ticks between one natural storm and the next. 24000 is one day.
+	# Default: 144000
+	# Range: 1 ~ 100000000
+	calmLeastTicks = 144000
+	#Most ticks between one natural storm and the next.
+	# Default: 480000
+	# Range: 1 ~ 100000000
+	calmMostTicks = 480000
+	#Shortest a storm lasts, in ticks, when it arrives on its own or is commanded
+	#without a duration.
+	# Default: 6000
+	# Range: 20 ~ 10000000
+	stormLeastTicks = 6000
+	#Longest a storm lasts, in ticks.
+	# Default: 12000
+	# Range: 20 ~ 10000000
+	stormMostTicks = 12000
+	#Fraction of a drive's cooldown that is left when it completes a warp during a
+	#storm. 0.5 halves it; 0 removes it; 1 leaves it alone.
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	cooldownMultiplier = 0.5
+	#Let a player call a storm by breaking a set Stormglass - the only way to start one
+	#without /weather. A storm is server-wide and changes every pilot's warps, so calling
+	#one is a public act. Refused while one rages, while doWeatherCycle is off, and within
+	#callMinimumCalmTicks of the last one ending; never allowed when naturalStorms is off.
+	callable = true
+	#Ticks after a storm ends before a Stormglass may call the next. 24000 is one day.
+	# Default: 24000
+	# Range: 0 ~ 100000000
+	callMinimumCalmTicks = 24000
+	#Ticks an Unset Stormglass has to spend out in a storm - held by a player standing
+	#under open sky, or dropped under it - before it sets.
+	# Default: 600
+	# Range: 1 ~ 72000
+	stormglassSetTicks = 600
+	#Millibuckets a second of rift rain caught under open sky during a storm, shared
+	#between every Spatial Siphon in the same chunk (or aboard the same ship). A ring of
+	#siphons fills no faster than one. 0 turns rift rain off.
+	# Default: 1
+	# Range: 0 ~ 1000
+	riftRainRate = 1
+	#World height above which a siphon counts as above the clouds and catches more.
+	#The server cannot read a client's cloud height, so it is set here; vanilla's is 192.
+	# Default: 192
+	# Range: -64 ~ 4096
+	riftRainCloudHeight = 192
+	#How much more rift rain a siphon above riftRainCloudHeight catches.
+	# Default: 3.0
+	# Range: 1.0 ~ 100.0
+	riftRainCloudMultiplier = 3.0
+
+#The crafting layer: rifting at a standing rift, and the Collapse Cradle's folds and
+#its ritual. The recipes themselves are data - a data pack can add its own rifting,
+#folding or collapse recipes.
+[crafting]
+	#Millibuckets of Rift Essence a Rift Brazier burns each second while it is lit.
+	# Default: 2
+	# Range: 0 ~ 1000
+	brazierBurnRate = 2
+	#Let a creature caught in a rifting fan's stream take a short hop, like chorus fruit.
+	#Never one aboard a ship or riding a Create contraption.
+	riftingHops = true
+	#Furthest a rifting hop may carry a creature, in blocks.
+	# Default: 8
+	# Range: 1 ~ 32
+	riftingHopRange = 8
+	#Let a thrown Rift Pearl hop whatever living thing it hits somewhere near, like chorus
+	#fruit, through the chorus fruit's teleport event. Never a boss, or anything aboard a
+	#ship or riding a Create contraption. Off, it only bursts where it lands.
+	riftPearlHops = true
+	#Blocks from a Collapse Cradle, on its own level, that a Depot may stand and still
+	#hold an offering for it. Up to eight depots are used.
+	# Default: 3
+	# Range: 1 ~ 8
+	collapseDepotReach = 3
+	#Blocks from a Collapse Cradle a switched-on Spatial Stabiliser may stand and still
+	#steady its collapse.
+	# Default: 6
+	# Range: 1 ~ 16
+	collapseStabiliserReach = 6
+	#Final instability below which a collapse settles, leaving its core on the cradle.
+	# Default: 0.35
+	# Range: 0.0 ~ 1.0
+	collapseSettleBelow = 0.35
+	#Final instability at or above which a collapse spits: the Rift Core and every offering
+	#are thrown out whole, and only the Scar Heart and the essence are spent. Between the
+	#two bands the core is made but flung from the cradle.
+	# Default: 0.7
+	# Range: 0.0 ~ 1.0
+	collapseSpitAbove = 0.7
+	#Furthest a flung core lands from the cradle, in blocks.
+	# Default: 8
+	# Range: 1 ~ 64
+	collapseFlingRange = 8
+	#Blocks round a Collapse Cradle within which a ritual draws loose items, creatures and
+	#players in as it winds - gently, then hard in its last seconds. Never faster than a
+	#player can walk away. 0 turns the pull off.
+	# Default: 12
+	# Range: 0 ~ 32
+	collapsePullRange = 12
+	#Blocks round a Collapse Cradle that its collapse knocks back. 0 turns the shockwave,
+	#and any harm it does, off.
+	# Default: 8
+	# Range: 0 ~ 32
+	collapseBlastRange = 8
+	#Most harm, in half-hearts, an unsteady collapse deals: at the cradle itself, falling off
+	#to nothing at the edge of collapseBlastRange, and less behind cover. A spat collapse deals
+	#all of it, a flung one half, and a settled one none. It breaks no blocks and harms no
+	#items. 0 makes every collapse harmless.
+	# Default: 14.0
+	# Range: 0.0 ~ 100.0
+	collapseBlastDamage = 14.0
+	#Ticks after a paused collapse resumes during which a lack of rotation is forgiven.
+	#Create reports no speed for the first ticks after a chunk loads.
+	# Default: 60
+	# Range: 0 ~ 1200
+	collapseResumeGraceTicks = 60
+	#The slowest, in RPM, a Collapse Cradle has to be turned to fold. A collapse asks for its
+	#recipe's drive tier's own speed instead; a fold is lesser work and asks less.
+	# Default: 64.0
+	# Range: 0.0 ~ 256.0
+	collapseFoldMinimumSpeed = 64.0
+
+#The Rift Plotter: a rift torn beside the machine whose far end opens round a target
+#anywhere in the same world. Whatever crosses the near rift while it stands comes out of the
+#far one. There is no range limit; distance is paid for in Rift Essence.
+[plotter]
+	#Let Rift Plotters open rifts at all. Off, a plotter can still be built and aimed, and
+	#refuses to open, saying so.
+	plotterEnabled = true
+	#Millibuckets of Rift Essence every plot costs, however short.
+	# Default: 500
+	# Range: 0 ~ 1000000
+	plotterBaseCost = 500
+	#Millibuckets of Rift Essence a plot costs for each thousand blocks from the plotter's
+	#lens to the exit. The only limit on range: a far plot is not refused, it is expensive.
+	# Default: 250
+	# Range: 0 ~ 1000000
+	plotterCostPerKilometre = 250
+	#Millibuckets of Rift Essence a plot costs for each block of the rift's radius.
+	# Default: 40
+	# Range: 0 ~ 1000000
+	plotterCostPerRadius = 40
+	#Millibuckets a tick a plotter draws from its tank into its charge, turning at
+	#plotterMinimumSpeed. Faster turns draw more, up to four times this. The tank is a buffer:
+	#a plot longer than it holds keeps drawing as pipes refill it.
+	# Default: 10
+	# Range: 1 ~ 100000
+	plotterDrawRate = 10
+	#The slowest, in RPM, a Rift Plotter has to be turned to charge and to hold its rift
+	#open. Let it slow below this with the rift open and the rift collapses.
+	# Default: 64.0
+	# Range: 1.0 ~ 256.0
+	plotterMinimumSpeed = 64.0
+	#Create stress impact of a Rift Plotter, in stress units per RPM.
+	# Default: 16.0
+	# Range: 0.0 ~ 8192.0
+	plotterStressImpact = 16.0
+	#The longest, in seconds, a player may set a plotter's rifts to stand open for a strike.
+	#Each plotter sets its own, up to this. A lane stands open until stood down however long.
+	# Default: 60
+	# Range: 1 ~ 600
+	plotterMaxOpenSeconds = 60
+	#The fastest, in blocks a second, a player may set things to come out of a plotter's far rift.
+	#A plotter can also leave things at the speed they went in. Airships are also capped by
+	#flight.maxCommandedSpeed (blocks per tick, x20).
+	# Default: 100.0
+	# Range: 0.0 ~ 960.0
+	plotterMaxExitSpeed = 100.0
+	#What a plotter's lane costs to hold open, each second, as a percentage of what opening the
+	#same plot costs - so a lane to the far side of the world costs more to keep than one down the
+	#road. Never less than 1 mB a second.
+	# Default: 1.0
+	# Range: 0.0 ~ 100.0
+	plotterLaneUpkeepPercent = 1.0
+	#How far behind a plotter's entry, in blocks, its dock helper catches a vehicle waiting to go
+	#through - on a plotter whose dock nobody has sized. A player can set each plotter's own
+	#depth at its table, up to plotterMaxDockDepth.
+	# Default: 32
+	# Range: 4 ~ 256
+	plotterDockReach = 32
+	#The furthest behind its entry, in blocks, a player may set a plotter's dock helper to
+	#reach.
+	# Default: 96
+	# Range: 4 ~ 256
+	plotterMaxDockDepth = 96
+	#The furthest from its rift's axis, in blocks, a player may set a plotter's dock helper to
+	#reach. A dock nobody has sized is half as wide again as its rift and six blocks more,
+	#whatever this says.
+	# Default: 48
+	# Range: 2 ~ 256
+	plotterMaxDockRadius = 48
+	#The fastest, in blocks a second, a vehicle may be moving and still be caught by the dock
+	#helper. Anything faster is left alone - a bombing run straight through is not slowed down.
+	# Default: 8.0
+	# Range: 0.0 ~ 200.0
+	plotterDockCaptureSpeed = 8.0
+	#How fast, in blocks a second, the dock helper pushes a lined-up vehicle through the entry.
+	#What it comes out at is the plotter's own exit speed setting.
+	# Default: 20.0
+	# Range: 1.0 ~ 200.0
+	plotterLaunchSpeed = 20.0
+	#The widest, in blocks, a plotter may tear its rifts. A vehicle must fit: its shadow on
+	#the rift's face has to fit inside the circle.
+	# Default: 16.0
+	# Range: 2.0 ~ 64.0
+	plotterMaxRadius = 16.0
+	#How many chunks out from the target the plotting table's model of the ground reaches.
+	#Only those chunks are loaded to build it, for as long as somebody is looking, and again
+	#while a plot charges. 5 is an area eleven chunks across.
+	# Default: 5
+	# Range: 1 ~ 8
+	plotterSurveyChunks = 5
+	#Let a plotter's rift carry loose things - players, creatures, projectiles, TNT - as
+	#well as vehicles. Off, only Create: Aeronautics vehicles (and whoever is aboard) go through.
+	plotterCarriesEntities = true
+	#How far either side of the near rift, in blocks, a plotter watches for things about to
+	#cross it. Anything faster than this in a tick - a very fast shell - can pass unseen.
+	# Default: 24
+	# Range: 4 ~ 128
+	plotterCatchment = 24
+	#Seconds a vehicle that came out of a plotter's exit is held loaded, so an uncrewed one
+	#keeps flying at its target rather than being put away the moment it arrives.
+	# Default: 30
+	# Range: 0 ~ 3600
+	plotterArrivalHoldSeconds = 30
+	#Ticks a charged plotter waits for its far end to load before giving up. The charge is
+	#kept.
+	# Default: 600
+	# Range: 20 ~ 12000
+	plotterReachTimeoutTicks = 600
+
+#The Rift Ward: a relic that holds a field over the ground round it. A rift a stranger aims
+#into the field - a Rift Drive's arrival, a Rift Plotter's far end - comes out at the field's rim
+#instead. The ward's owner, the members of its network and anyone bound for an anchor inside
+#the field that they may use are let through.
+[ward]
+	#Let Rift Wards hold fields at all. Off, a ward can still be built and filled, and turns
+	#nothing aside.
+	wardEnabled = true
+	#The widest, in blocks, a player may set a ward's field. Each ward sets its own, up to this.
+	#Upkeep is paid by area, so a field twice as wide costs four times as much to hold.
+	# Default: 96
+	# Range: 16 ~ 512
+	wardMaxRadius = 96
+	#The slowest, in RPM, a Rift Ward has to be turned to draw essence into its charge. A ward
+	#turned slower than this, or not at all, still holds its field on what it has banked.
+	# Default: 32.0
+	# Range: 1.0 ~ 256.0
+	wardMinimumSpeed = 32.0
+	#Create stress impact of a Rift Ward, in stress units per RPM, while it is switched on.
+	# Default: 8.0
+	# Range: 0.0 ~ 8192.0
+	wardStressImpact = 8.0
+	#Millibuckets of Rift Essence a ward can bank as charge, besides what is in its tank. The
+	#charge is what the field runs on while nobody is there to feed it.
+	# Default: 32000
+	# Range: 1000 ~ 10000000
+	wardCapacity = 32000
+	#Millibuckets a tick a ward draws from its tank into its charge, turning at
+	#wardMinimumSpeed. Faster turns draw more, up to four times this.
+	# Default: 5
+	# Range: 1 ~ 100000
+	wardDrawRate = 5
+	#Millibuckets a second a field 32 blocks in radius costs to hold. Scales with the area of
+	#the field as set, whether or not a storm has thinned it.
+	# Default: 1.0
+	# Range: 0.0 ~ 10000.0
+	wardUpkeep = 1.0
+	#Millibuckets of charge it costs a ward to turn a ship aside, however small the ship.
+	# Default: 500
+	# Range: 0 ~ 1000000
+	wardDeflectBase = 500
+	#Millibuckets more for each cost.massReference units of the mass turned aside - the whole
+	#vessel's, and a flotilla's summed. A fleet is how a ward is worn down.
+	# Default: 100.0
+	# Range: 0.0 ~ 1000000.0
+	wardDeflectPerMass = 100.0
+	#Millibuckets of charge it costs a ward to turn a Rift Plotter's exit aside, and again each
+	#time a lane held open is renewed.
+	# Default: 250
+	# Range: 0 ~ 1000000
+	wardPlotterBase = 250
+	#Millibuckets more for each block of that exit's radius.
+	# Default: 40
+	# Range: 0 ~ 1000000
+	wardPlotterPerRadius = 40
+	#Millibuckets of charge it costs a ward to scramble one stranger's scan of its ground.
+	# Default: 25
+	# Range: 0 ~ 1000000
+	wardScanCost = 25
+	#A ward that cannot pay lets the rift through, and its field drops. It comes back once the
+	#charge has climbed past this share of wardCapacity.
+	# Default: 0.25
+	# Range: 0.0 ~ 1.0
+	wardRecoverFraction = 0.25
+	#The share of its radius a field keeps while a Rift Storm rages in its dimension. 1 leaves
+	#wards untouched by storms.
+	# Default: 0.6
+	# Range: 0.0 ~ 1.0
+	wardStormThinning = 0.6
+	#Turn a Rift Plotter's far end aside as a ship's arrival is.
+	wardDeflectsPlotters = true
+	#Return interference in place of the ground inside a field to a stranger's Rift Probe, and
+	#to a stranger's Rift Plotter table.
+	wardScramblesScans = true
+	#Blocks from a deflection within which players are shown it: the tear dragged across the
+	#sky, the dimming, the break.
+	# Default: 192
+	# Range: 32 ~ 512
+	wardSpectacleRange = 192
+	#Blocks from a ward within which its toll, and the boom at the rim, are heard.
+	# Default: 128
+	# Range: 16 ~ 512
+	wardTollRange = 128
+
+	#How far into a field each drive pushes before it is turned aside, as a share of the
+	#field's radius. At 0 a drive is turned at the rim; at 0.5 it lands where it aimed anywhere
+	#in the outer half and is turned only from the inner; at 1 a ward does not touch it.
+	[ward.penetration]
+		# Default: 0.0
+		# Range: 0.0 ~ 1.0
+		mk_i = 0.0
+		# Default: 0.15
+		# Range: 0.0 ~ 1.0
+		mk_ii = 0.15
+		# Default: 0.3
+		# Range: 0.0 ~ 1.0
+		mk_iii = 0.3
+		# Default: 0.5
+		# Range: 0.0 ~ 1.0
+		singularity = 0.5
+		# Default: 1.0
+		# Range: 0.0 ~ 1.0
+		creative = 1.0
+
+#The Rift Wellhead: a frame of Rift Casing and Warp Glass built round a found fissure,
+#which digests the blocks fed to it into Rift Essence and has to be kept steady while it
+#does. What it digests is data - a data pack can add its own aerowarptics:agitating recipes.
+#A tier is a frame's size: i is three blocks along an edge, ii is five, iii is seven.
+[wellhead]
+	#Let a Rift Collar form a frame at all. Off, a built frame stays casing and glass.
+	wellheadEnabled = true
+	#How much faster a strained well digests: its rate is multiplied by 1 + this x strain.
+	# Default: 1.8
+	# Range: 0.0 ~ 20.0
+	wellheadYieldGain = 1.8
+	#Strain a second a calm well puts on its fissure while digesting the roughest feed.
+	# Default: 0.02
+	# Range: 0.0 ~ 1.0
+	wellheadPressure = 0.02
+	#How much harder a strained tear is strained by the same feed: 1 + this x strain. This and
+	#wellheadYieldGain together are what make a neglected well run away.
+	# Default: 1.5
+	# Range: 0.0 ~ 20.0
+	wellheadFeedback = 1.5
+	#Strain a second, for each whole unit of strain, a well takes off when it is turned at
+	#full speed inside a full, balanced cage with a sound frame.
+	# Default: 0.2
+	# Range: 0.0 ~ 10.0
+	wellheadDamping = 0.2
+	#The share of that damping rotation gives alone, with no stabilisers at all.
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	wellheadCageFloor = 0.5
+	#What a raging Rift Storm multiplies a well's digestion, and so its strain, by.
+	# Default: 1.3
+	# Range: 1.0 ~ 10.0
+	wellheadStormFactor = 1.3
+	#Millibuckets a second a fissure loses from its own reservoir while its well is tearing.
+	#A fissure bled dry seals, and leaves its Scar Heart.
+	# Default: 20
+	# Range: 0 ~ 100000
+	wellheadBleed = 20
+	#Blocks from the fissure, along each axis, within which a switched-on Spatial Stabiliser
+	#counts towards a well's cage.
+	# Default: 8
+	# Range: 4 ~ 32
+	wellheadStabiliserReach = 8
+	#Ticks after its chunk loads for which a well neither digests nor strains. Create reports
+	#no rotation for the first ticks after a load, which a well would take for a stopped shaft.
+	# Default: 60
+	# Range: 0 ~ 1200
+	wellheadResumeGrace = 60
+	#Seconds a well's hatch stays shut after a scram has dumped its gullet.
+	# Default: 30
+	# Range: 0 ~ 3600
+	wellheadScramLockout = 30
+	#Damage a second a tearing well does to whatever living stands close to it.
+	# Default: 2.0
+	# Range: 0.0 ~ 100.0
+	wellheadHarm = 2.0
+	#Let a meltdown take the ground round it. Off, it takes the frame and the fissure and
+	#hurts what stands near, and leaves the land alone.
+	wellheadMeltdownBreaksBlocks = true
+	#How long a meltdown takes from the frame failing to the last of the fallout, in ticks.
+	#The ground goes about two thirds of the way through.
+	# Default: 900
+	# Range: 200 ~ 6000
+	wellheadMeltdownLength = 900
+	#The most blocks of ground a meltdown takes in one tick. The scene's own pace asks for about
+	#6,500 at worst for the largest crater; whatever it asks for past this is carried over and
+	#finished in the fallout. Lower it if the server stutters at the detonation.
+	# Default: 8000
+	# Range: 200 ~ 100000
+	wellheadCarveBudget = 8000
+	#Loose pieces of ground a small meltdown may have in the air at once. A medium one may
+	#have twice this and a large one three times. Past it, ground is swallowed where it lies.
+	# Default: 150
+	# Range: 0 ~ 1000
+	wellheadDebris = 150
+	#Blocks from a meltdown within which players are shown it.
+	# Default: 384
+	# Range: 32 ~ 1024
+	wellheadSpectacleRange = 384
+	#Minutes the ground a meltdown took stays unsettled: hurting and hopping whatever living
+	#stands in it, less as it fades. 0 leaves no zone.
+	# Default: 20
+	# Range: 0 ~ 1440
+	wellheadZoneMinutes = 20
+	#Damage a second at the middle of fresh unsettled ground. Less towards its edge and as it fades.
+	# Default: 3.0
+	# Range: 0.0 ~ 100.0
+	wellheadZoneHarm = 3.0
+
+	#A frame 3 blocks along an edge.
+	[wellhead.i]
+		#Millibuckets of Rift Essence a second a calm well digests out of what it is fed.
+		# Default: 0.5
+		# Range: 0.01 ~ 1000.0
+		digestion = 0.5
+		#How much undigested matter the well holds, in the millibuckets it will come to.
+		# Default: 128
+		# Range: 16 ~ 1000000
+		gullet = 128
+		#Millibuckets of Rift Essence the well holds until it is piped away. A full tank
+		#does not stop the well: what it cannot hold goes back into the tear as strain.
+		# Default: 4000
+		# Range: 1000 ~ 10000000
+		tank = 4000
+		#Switched-on Spatial Stabilisers that make a full cage. Fewer damp less.
+		# Default: 2
+		# Range: 0 ~ 64
+		stabilisers = 2
+		#RPM below which the collar damps nothing. It damps fully at twice this.
+		# Default: 32.0
+		# Range: 1.0 ~ 256.0
+		minimumSpeed = 32.0
+		#Stress impact of a formed well, per RPM.
+		# Default: 8.0
+		# Range: 0.0 ~ 8192.0
+		stress = 8.0
+		#Radius, in blocks, of the ground a meltdown takes. The largest is close to half a
+		#million blocks - see wellheadCarveBudget for what that costs a tick.
+		# Default: 16
+		# Range: 1 ~ 60
+		craterRadius = 16
+
+	#A frame 5 blocks along an edge.
+	[wellhead.ii]
+		#Millibuckets of Rift Essence a second a calm well digests out of what it is fed.
+		# Default: 1.5
+		# Range: 0.01 ~ 1000.0
+		digestion = 1.5
+		#How much undigested matter the well holds, in the millibuckets it will come to.
+		# Default: 512
+		# Range: 16 ~ 1000000
+		gullet = 512
+		#Millibuckets of Rift Essence the well holds until it is piped away. A full tank
+		#does not stop the well: what it cannot hold goes back into the tear as strain.
+		# Default: 16000
+		# Range: 1000 ~ 10000000
+		tank = 16000
+		#Switched-on Spatial Stabilisers that make a full cage. Fewer damp less.
+		# Default: 4
+		# Range: 0 ~ 64
+		stabilisers = 4
+		#RPM below which the collar damps nothing. It damps fully at twice this.
+		# Default: 64.0
+		# Range: 1.0 ~ 256.0
+		minimumSpeed = 64.0
+		#Stress impact of a formed well, per RPM.
+		# Default: 16.0
+		# Range: 0.0 ~ 8192.0
+		stress = 16.0
+		#Radius, in blocks, of the ground a meltdown takes. The largest is close to half a
+		#million blocks - see wellheadCarveBudget for what that costs a tick.
+		# Default: 28
+		# Range: 1 ~ 60
+		craterRadius = 28
+
+	#A frame 7 blocks along an edge.
+	[wellhead.iii]
+		#Millibuckets of Rift Essence a second a calm well digests out of what it is fed.
+		# Default: 3.0
+		# Range: 0.01 ~ 1000.0
+		digestion = 3.0
+		#How much undigested matter the well holds, in the millibuckets it will come to.
+		# Default: 2048
+		# Range: 16 ~ 1000000
+		gullet = 2048
+		#Millibuckets of Rift Essence the well holds until it is piped away. A full tank
+		#does not stop the well: what it cannot hold goes back into the tear as strain.
+		# Default: 64000
+		# Range: 1000 ~ 10000000
+		tank = 64000
+		#Switched-on Spatial Stabilisers that make a full cage. Fewer damp less.
+		# Default: 8
+		# Range: 0 ~ 64
+		stabilisers = 8
+		#RPM below which the collar damps nothing. It damps fully at twice this.
+		# Default: 128.0
+		# Range: 1.0 ~ 256.0
+		minimumSpeed = 128.0
+		#Stress impact of a formed well, per RPM.
+		# Default: 32.0
+		# Range: 0.0 ~ 8192.0
+		stress = 32.0
+		#Radius, in blocks, of the ground a meltdown takes. The largest is close to half a
+		#million blocks - see wellheadCarveBudget for what that costs a tick.
+		# Default: 48
+		# Range: 1 ~ 60
+		craterRadius = 48
+
+#The Rift Sunderer: a single-use heart for a ring of Rift Gate Frame, which dials nowhere
+#and tears a fissure where the aperture should have been.
+[sunderer]
+	#Let a Rift Sunderer fire at all. Off, it refuses every edge and spends nothing.
+	sundererEnabled = true
+	#Millibuckets of Rift Essence one tear spends, all of it at the redstone edge. The tank
+	#holds exactly this. A misfire hands half of it back.
+	# Default: 4000
+	# Range: 0 ~ 64000
+	sundererCharge = 4000
+	#The slowest a Sunderer may be turned and still fire, or hold a tear once it has.
+	# Default: 128.0
+	# Range: 0.0 ~ 256.0
+	sundererMinimumSpeed = 128.0
+	#Stress units a Sunderer draws per RPM.
+	# Default: 16.0
+	# Range: 0.0 ~ 1024.0
+	sundererStress = 16.0
+	#The narrowest and shortest opening, in blocks, a Sunderer will tear.
+	# Default: 3
+	# Range: 2 ~ 15
+	sundererLeastOpening = 3
+	#The widest and tallest opening, in blocks, a Sunderer will tear.
+	# Default: 7
+	# Range: 2 ~ 15
+	sundererMostOpening = 7
+	#How much of the frame bursts as the ring tears, as a share. Never none and never all.
+	# Default: 0.3
+	# Range: 0.0 ~ 1.0
+	sundererShatter = 0.3
+	#The chance, each tear, that something on the far side reaches through first. 0 never.
+	# Default: 0.02
+	# Range: 0.0 ~ 1.0
+	sundererHandChance = 0.02
+	#Blocks a tear must be from any fissure, Rift Wound or other sundering.
+	# Default: 48
+	# Range: 0 ~ 1024
+	sundererSpacing = 48
+	#Blocks a tear must be from any Warp Anchor, which pins the space round it.
+	# Default: 32
+	# Range: 0 ~ 1024
+	sundererAnchorSpacing = 32
+	#Millibuckets a conjured fissure holds. It never drains into a siphon; this is only what a
+	#tearing well can bleed from it before it seals.
+	# Default: 3000
+	# Range: 1 ~ 100000
+	sundererFissureEssence = 3000
+	#Minutes a conjured fissure lasts with no Rift Wellhead holding it, before it gutters shut.
+	# Default: 20
+	# Range: 1 ~ 1440
+	sundererUnsettledMinutes = 20
+	#Radius, in blocks, of the crater a sundering leaves when it ruptures.
+	# Default: 5
+	# Range: 1 ~ 16
+	sundererRuptureCrater = 5
+	#Minutes the ground a rupture took stays unsettled. 0 leaves no zone.
+	# Default: 5
+	# Range: 0 ~ 1440
+	sundererRuptureZoneMinutes = 5
+	#Let a rupture take the ground round it. Off, it hurts and throws what stands near and takes
+	#the ring, and leaves the land alone.
+	sundererRuptureBreaksBlocks = true
+	#Blocks from a sundering within which players are shown it.
+	# Default: 128
+	# Range: 32 ~ 1024
+	sundererSpectacleRange = 128
+	#Dimensions, by id, in which no fissure may be torn.
+	sundererForbiddenDimensions = []
+
 #Diagnostics. Off by default and of no interest during normal play.
 [debug]
-	#Log every warp in detail: the plan, each stage change, both teleports and any
-	#abort, with the numbers behind them - where the hull is relative to each
-	#aperture, how far its bow and stern are from the plane, and how long each stage
-	#actually took. Written at INFO so it lands in latest.log without touching the
-	#logging configuration. One line per stage change, so a warp costs about ten lines.
-	#Turn this on when reporting that a warp looked wrong; leave it off otherwise.
-	traceWarps = false
+	#Log everything needed to diagnose a problem with this mod, at INFO so it lands in
+	#latest.log without touching the logging configuration. Every line starts with a
+	#bracketed topic - [drive], [course], [warp], [launch], [arrival], [gate], [fleet]
+	#and so on - and comes from the AeroWarptics logger, so searching the log for
+	#"aerowarptics" finds all of it.
+	#Covers: a header each time tracing starts (versions, this file's path, every value
+	#in it, and each drive tier's real reach at a range of ship masses); every refusal,
+	#including the ones that are otherwise silent - a lever pulled with no course set or
+	#an uncharged drive, a warp refused for range or charge, a hull another drive still
+	#holds - each with the drive, ship and price behind it; every drive state change,
+	#course set and console action; the whole of each warp, tick by tick; arrival
+	#searches; gates, probes, flotillas, beacons, anchors and storms. Players connected
+	#while this is on trace their own side too, into their own log.
+	#This file is per world: in single player it is saves/<world>/serverconfig/. The
+	#command /aerowarptics trace on switches it without finding the file - operators, or
+	#the owner of a single-player world with cheats off.
+	#Turn it on to report a problem, reproduce the problem, then send latest.log. It is
+	#verbose - a warp writes a line every tick of its flight - so leave it off otherwise.
+	trace = false
 
 #Per-tier Rift Drive settings. New tiers only need an enum entry plus these values.
 [drives]
 
 	[drives.mk_i]
 		#Rotational speed below which the drive cannot charge at all.
+		# Default: 32
+		# Range: 1 ~ 4096
+		minimumRpm = 32
+		#Rotational speed at which the drive charges at its full rate.
 		# Default: 64
 		# Range: 1 ~ 4096
-		minimumRpm = 64
-		#Rotational speed at which the drive charges at its full rate.
-		# Default: 128
-		# Range: 1 ~ 4096
-		optimalRpm = 128
+		optimalRpm = 64
 		#Create stress impact of this drive, in stress units per RPM.
-		# Default: 16.0
+		# Default: 8.0
 		# Range: 0.0 ~ 8192.0
-		stressImpact = 16.0
+		stressImpact = 8.0
 		#Maximum warp distance this tier can reach, in blocks.
 		# Default: 4000.0
 		# Range: 1.0 ~ 1.0E9
@@ -418,20 +1534,32 @@
 		# Default: 0.0
 		# Range: 0.0 ~ 1.0
 		instability = 0.0
+		#Top speed of a free cruise at full throttle, in blocks per second.
+		#The ship really flies this fast, so keep it within what chunks can load:
+		#a cruise slows for ground that has not loaded yet whatever this says.
+		#Capped by flight.maxCommandedSpeed (blocks per tick, x20).
+		# Default: 30.0
+		# Range: 1.0 ~ 960.0
+		cruiseSpeed = 30.0
+		#Escorts a flagship with this drive may lead in a flotilla, through a Rift
+		#Coupler. -1 is unlimited.
+		# Default: 1
+		# Range: -1 ~ 64
+		flotillaEscorts = 1
 
 	[drives.mk_ii]
 		#Rotational speed below which the drive cannot charge at all.
-		# Default: 96
+		# Default: 64
 		# Range: 1 ~ 4096
-		minimumRpm = 96
+		minimumRpm = 64
 		#Rotational speed at which the drive charges at its full rate.
-		# Default: 192
+		# Default: 128
 		# Range: 1 ~ 4096
-		optimalRpm = 192
+		optimalRpm = 128
 		#Create stress impact of this drive, in stress units per RPM.
-		# Default: 24.0
+		# Default: 12.0
 		# Range: 0.0 ~ 8192.0
-		stressImpact = 24.0
+		stressImpact = 12.0
 		#Maximum warp distance this tier can reach, in blocks.
 		# Default: 24000.0
 		# Range: 1.0 ~ 1.0E9
@@ -471,6 +1599,18 @@
 		# Default: 0.0
 		# Range: 0.0 ~ 1.0
 		instability = 0.0
+		#Top speed of a free cruise at full throttle, in blocks per second.
+		#The ship really flies this fast, so keep it within what chunks can load:
+		#a cruise slows for ground that has not loaded yet whatever this says.
+		#Capped by flight.maxCommandedSpeed (blocks per tick, x20).
+		# Default: 45.0
+		# Range: 1.0 ~ 960.0
+		cruiseSpeed = 45.0
+		#Escorts a flagship with this drive may lead in a flotilla, through a Rift
+		#Coupler. -1 is unlimited.
+		# Default: 2
+		# Range: -1 ~ 64
+		flotillaEscorts = 2
 
 	[drives.mk_iii]
 		#Rotational speed below which the drive cannot charge at all.
@@ -482,9 +1622,9 @@
 		# Range: 1 ~ 4096
 		optimalRpm = 256
 		#Create stress impact of this drive, in stress units per RPM.
-		# Default: 32.0
+		# Default: 12.0
 		# Range: 0.0 ~ 8192.0
-		stressImpact = 32.0
+		stressImpact = 12.0
 		#Maximum warp distance this tier can reach, in blocks.
 		# Default: 120000.0
 		# Range: 1.0 ~ 1.0E9
@@ -524,20 +1664,32 @@
 		# Default: 0.0
 		# Range: 0.0 ~ 1.0
 		instability = 0.0
+		#Top speed of a free cruise at full throttle, in blocks per second.
+		#The ship really flies this fast, so keep it within what chunks can load:
+		#a cruise slows for ground that has not loaded yet whatever this says.
+		#Capped by flight.maxCommandedSpeed (blocks per tick, x20).
+		# Default: 60.0
+		# Range: 1.0 ~ 960.0
+		cruiseSpeed = 60.0
+		#Escorts a flagship with this drive may lead in a flotilla, through a Rift
+		#Coupler. -1 is unlimited.
+		# Default: 4
+		# Range: -1 ~ 64
+		flotillaEscorts = 4
 
 	[drives.singularity]
 		#Rotational speed below which the drive cannot charge at all.
-		# Default: 192
+		# Default: 128
 		# Range: 1 ~ 4096
-		minimumRpm = 192
+		minimumRpm = 128
 		#Rotational speed at which the drive charges at its full rate.
 		# Default: 256
 		# Range: 1 ~ 4096
 		optimalRpm = 256
 		#Create stress impact of this drive, in stress units per RPM.
-		# Default: 48.0
+		# Default: 24.0
 		# Range: 0.0 ~ 8192.0
-		stressImpact = 48.0
+		stressImpact = 24.0
 		#Maximum warp distance this tier can reach, in blocks.
 		# Default: 2000000.0
 		# Range: 1.0 ~ 1.0E9
@@ -577,6 +1729,18 @@
 		# Default: 0.15
 		# Range: 0.0 ~ 1.0
 		instability = 0.15
+		#Top speed of a free cruise at full throttle, in blocks per second.
+		#The ship really flies this fast, so keep it within what chunks can load:
+		#a cruise slows for ground that has not loaded yet whatever this says.
+		#Capped by flight.maxCommandedSpeed (blocks per tick, x20).
+		# Default: 90.0
+		# Range: 1.0 ~ 960.0
+		cruiseSpeed = 90.0
+		#Escorts a flagship with this drive may lead in a flotilla, through a Rift
+		#Coupler. -1 is unlimited.
+		# Default: 8
+		# Range: -1 ~ 64
+		flotillaEscorts = 8
 
 	[drives.creative]
 		#Rotational speed below which the drive cannot charge at all.
@@ -630,3 +1794,15 @@
 		# Default: 0.0
 		# Range: 0.0 ~ 1.0
 		instability = 0.0
+		#Top speed of a free cruise at full throttle, in blocks per second.
+		#The ship really flies this fast, so keep it within what chunks can load:
+		#a cruise slows for ground that has not loaded yet whatever this says.
+		#Capped by flight.maxCommandedSpeed (blocks per tick, x20).
+		# Default: 90.0
+		# Range: 1.0 ~ 960.0
+		cruiseSpeed = 90.0
+		#Escorts a flagship with this drive may lead in a flotilla, through a Rift
+		#Coupler. -1 is unlimited.
+		# Default: -1
+		# Range: -1 ~ 64
+		flotillaEscorts = -1

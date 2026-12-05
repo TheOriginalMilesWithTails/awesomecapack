@@ -1,13 +1,13 @@
 name = "e4steam"
-filename = "e4steam-neoforge-mc1.20.2-26.3-v0.3.6.jar"
+filename = "e4steam-neoforge-mc1.20.2-26.3-v0.3.8.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "31a79f63a6f6508adb270cb31eb8a93b2b2c286a"
+hash = "3a43f3b89b876460980f82dc6aebd7119ce59fb9"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9473488
+file-id = 9836789
 project-id = 1633302

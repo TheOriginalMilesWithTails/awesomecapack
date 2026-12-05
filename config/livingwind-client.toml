@@ -223,7 +223,7 @@
 		#Allowed Values: LIVING_WIND, PARTICULAR, BOTH
 		fallingLeavesSource = "LIVING_WIND"
 		#When Particular leaves are selected, scale their spawn density with Living Wind strength.
-		#Weak air sheds fewer leaves, while strong wind and gusts shed substantially more.
+		#Weak air sheds fewer leaves, while strong wind and gusts shed substantially more. Requires Affect Existing Particles to be enabled.
 		#This is inert when Particular is not installed.
 		particularFallingLeavesWind = true
 		#Particular falling-leaf spawn multiplier at near-calm wind.
@@ -245,6 +245,12 @@
 		#Never modifies original shaderpacks. Legacy v1.3.x backups are restored safely if verified.
 		#Restart after changing this option.
 		autoPatchEuphoriaShaders = true
+		#Drive supported Complementary cloud movement using Living Wind. Experimental; disable to restore native cloud movement.
+		cloudWind = true
+		#Cloud drift speed multiplier applied to the shared cloud phase. Matching values keep players aligned; changing this value may shift the phase. 0 freezes Living Wind-driven translation.
+		# Default: 1.0
+		# Range: 0.0 ~ 3.0
+		cloudWindMultiplier = 1.0
 		#Publish synchronized Living Wind strength, direction, gusts and animation time to shader loaders.
 		#Compatible Complementary packs support grass/leaves waving and Nether Storm drift.
 		enabled = true
@@ -385,8 +391,14 @@
 
 #Reduce effective visual wind in enclosed spaces.
 [exposure]
+	#Reverse Living Wind bird vane visuals to point downwind instead of toward the wind source. Does not change redstone output or third-party vanes.
+	windVanePointsDownwind = false
+	#Choose whether Living Wind windmill heads face into the wind or downwind. Visual only; redstone strength is unchanged.
+	windmillPointsDownwind = false
 	#Enable location-aware wind shelter for indoor audio and particles. Uses a bounded cache; never scans rooms.
 	reduceWindIndoors = true
+	#Client-side shelter overrides: modid:block=BLOCKING or PERMEABLE. Empty uses automatic collision detection. Affects visual wind, audio and client-local shelter sampling.
+	shelterBlockOverrides = []
 	#How strongly shelter blocks wind (0 = off, 1 = fully sheltered in sealed rooms).
 	# Default: 1.0
 	# Range: 0.0 ~ 1.0
@@ -404,8 +416,8 @@
 [debug]
 	#Legacy debug HUD toggle for existing configuration files. Use hudMode instead.
 	showHud = false
-	#OFF: no overlay; SIMPLE: wind strength, direction and gust status; ALL: full diagnostic overlay.
-	#Allowed Values: OFF, SIMPLE, ALL
+	#OFF: no overlay; SIMPLE: basic wind and daily profile; ALL: detailed wind simulation; PARTICLES: particle diagnostics; AUDIO: sound diagnostics.
+	#Allowed Values: OFF, SIMPLE, ALL, PARTICLES, AUDIO
 	hudMode = "OFF"
 	#Diagnostic audio isolation for Living Wind only. NORMAL: regular stereo and directional mix; STEREO_ONLY: stereo wind beds, without extra accents; DIRECTIONAL_ONLY: spatial mono wind and gusts only.
 	#Reset to NORMAL after testing. This does not affect other ambience mods.

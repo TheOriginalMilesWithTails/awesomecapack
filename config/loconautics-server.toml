@@ -71,9 +71,21 @@
 		maxTiltDegrees = 55.0
 		#On, a strong enough upward push such as the Physics Staff lifts a Train off the rail. Off, nothing can lift it off.
 		derailOnExternalForce = true
+		#How many times its own weight an upward pull such as a rope must lift a Carriage with, for 5 ticks, before it leaves the rail.
+		# Default: 100.0
+		# Range: 1.0 ~ 1000.0
+		externalLiftRatio = 100.0
+		#The same limit while the Physics Staff drags a Carriage. At 0 the Physics Staff never lifts a Carriage off the rail.
+		# Default: 25.0
+		# Range: 0.0 ~ 1000.0
+		staffLiftRatio = 25.0
 		#Off, a car leans outward on its springs in a curve and its wheels stay on the rail. On, the wheels lift from the real overturning force and a car taken too fast tips off.
 		derailOnCurve = false
 		derailAtTrackEnd = true
+		#A Carriage reaching a track end slower than this, in blocks per second, stops at the end like a Create Train. Faster, it runs off.
+		# Default: 2.0
+		# Range: 0.0 ~ 100.0
+		bufferStopSpeed = 2.0
 		# Default: 0.25
 		# Range: 0.0 ~ 1.0
 		derailedSlipFactor = 0.25
@@ -84,18 +96,6 @@
 		collisionDerailSpeed = 8.0
 		#Lets two Carriages coupled into the same Train derail each other when they hit.
 		coupledCollisionDerail = false
-		#How many times its own weight an upward pull such as a rope must lift a Carriage with, for 5 ticks, before it leaves the rail.
-		# Default: 100.0
-		# Range: 1.0 ~ 1000.0
-		externalLiftRatio = 100.0
-		#The same limit while the Physics Staff drags a Carriage. At 0 the Physics Staff never lifts a Carriage off the rail.
-		# Default: 25.0
-		# Range: 0.0 ~ 1000.0
-		staffLiftRatio = 25.0
-		#A Carriage reaching a track end slower than this, in blocks per second, stops at the end like a Create Train. Faster, it runs off.
-		# Default: 2.0
-		# Range: 0.0 ~ 100.0
-		bufferStopSpeed = 2.0
 
 	[track.rerail]
 		autoRerailEnabled = true
@@ -113,17 +113,6 @@
 	# Default: 1800
 	# Range: 20 ~ 72000
 	warmupTicks = 1800
-	#Most body blocks a boiler may span along its length before it stops working.
-	#Longer boilers burn more fuel and draw more water.
-	# Default: 12
-	# Range: 1 ~ 256
-	maxLength = 8
-	# Default: 8000
-	# Range: 1 ~ 1000000
-	bodyWaterCapacity = 8000
-	# Default: 8000
-	# Range: 1000 ~ 1000000
-	injectorTankCapacity = 8000
 	#Extra warmup ticks for each size level above 3.
 	# Default: 333
 	# Range: 0 ~ 72000
@@ -140,6 +129,11 @@
 	# Default: 1.0
 	# Range: 0.05 ~ 20.0
 	burnRateScale = 1.0
+	#Most body blocks a boiler may span along its length before it stops working.
+	#Longer boilers burn more fuel and draw more water.
+	# Default: 12
+	# Range: 1 ~ 256
+	maxLength = 12
 	#Highest level a boiler can reach. The level is the lowest of its size and its fire.
 	# Default: 12
 	# Range: 1 ~ 64
@@ -172,6 +166,12 @@
 	# Default: 3200
 	# Range: 1 ~ 1000000
 	premiumFuelBurnLimit = 3200
+	# Default: 8000
+	# Range: 1 ~ 1000000
+	bodyWaterCapacity = 8000
+	# Default: 8000
+	# Range: 1000 ~ 1000000
+	injectorTankCapacity = 8000
 
 	[boiler.pressure]
 		# Default: 0.0015
@@ -255,8 +255,8 @@
 			recoilEnabled = true
 
 [debug]
-	force = false
-	forceLines = false
+	force = true
+	forceLines = true
 
 [patch]
 	enableRollerPatch = true

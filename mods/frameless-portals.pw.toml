@@ -1,0 +1,13 @@
+name = "Frameless Portals"
+filename = "frameless_portals-0.14.0-beta.1-mc1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "9977c87a302d541a2d6025dc70aad23ff23bc8b9"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9797028
+project-id = 1810598

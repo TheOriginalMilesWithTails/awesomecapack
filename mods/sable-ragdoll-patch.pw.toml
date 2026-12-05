@@ -1,0 +1,13 @@
+name = "Sable: Ragdoll - Patch"
+filename = "sable_player_ragdoll_patch-1.21.1-1.9.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "a4e40cc644dcf5ffa39063993b65a51183f9663b"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9770322
+project-id = 1648399

@@ -1,0 +1,13 @@
+name = "Colored Light"
+filename = "coloredlight-neoforge-1.1.0-mc1.21-1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "7b7e11db249d9fe6cf79a4e801ccca8c53e1225d"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9799559
+project-id = 1767795

@@ -1,0 +1,20 @@
+# Frameless Portals: where a portal leads in its target dimension.
+# One line per target dimension:   <dimension> = <rule>
+#
+# Rules:
+#   auto              vanilla rule (default): factor = ratio of the dimensions' coordinate scales
+#                     (Nether / 8; a mod dimension of scale 3 gives / 3 by itself);
+#                     the End aims at its main island.
+#   scale <n>         forced scale: 1 target block = n source blocks (the Nether is 8).
+#   fixed <x> <y> <z> fixed point in the target (a pocket is carved there, no search).
+#   identity          same coordinates on both sides.
+#   end               main End island (near the arrival platform).
+#
+# The factor only matters at placement: afterwards source and target differ by an integer translation.
+# A safe spot (ground, air, no lava) is then searched near the aim point.
+#
+# Examples:
+# minecraft:the_nether = auto
+# minecraft:the_end = end
+# mymod:small_world = scale 3
+
