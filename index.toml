@@ -510,7 +510,7 @@ hash = "a56df4a7ee35e57658576507802872c59aa453bc313ef2c221281ada47887a5e"
 
 [[files]]
 file = "config/fancymenu/customization/title_screen_layout.txt"
-hash = "ca449d6130c1a8a1ced7892b19b33b7999300df63f5db80b83c7e530b7c6d4aa"
+hash = "9f40961a8a7c572ca7925784047ab3d2274a944679c8d3116469cffa41deb25c"
 
 [[files]]
 file = "config/fancymenu/layout_editor/widgets/element_layer_control.lewidget"
@@ -522,7 +522,7 @@ hash = "9a25d3dc708e43eabafce5479a13c02dae15bc7f673afb2745b8b2ba48a97dc0"
 
 [[files]]
 file = "config/fancymenu/options.txt"
-hash = "0ff898e970fbedf926b577c710c10fbd1a29de0e8492894ee05b7a1329a1f4cc"
+hash = "08ce437c18d898c865d54f534899f471926741c808c85d64c8420abadac761ed"
 
 [[files]]
 file = "config/fancymenu/profile.json"
