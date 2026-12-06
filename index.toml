@@ -1049,6 +1049,46 @@ file = "config/yacl.json5"
 hash = "121b93764159be6fb7dab523b29a844e2bb78400ce8c48f52135a097e9b0006e"
 
 [[files]]
+file = "fancymenu_data/browser_audio_settings.json"
+hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+
+[[files]]
+file = "fancymenu_data/browser_video_settings.json"
+hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+
+[[files]]
+file = "fancymenu_data/buddy/buddy_leveling_MzFlYjkwNDQtZDU5Yy00YjMyLWI1NWEtYjAzZDJhMTIyZTFkLTE3OTY0NzkxMjc5MTU.json"
+hash = "c79892b2e4d4e3d88bf708dd43000ede9759728a1f612d58acc26b7d984f8b50"
+
+[[files]]
+file = "fancymenu_data/buddy/buddy_leveling_N2U3YTYwMzItYjRmMi00YjQxLTk0YmMtY2EwYTVkODk4Mzk4LTE3OTY0ODAwODg0NjU.json"
+hash = "c79892b2e4d4e3d88bf708dd43000ede9759728a1f612d58acc26b7d984f8b50"
+
+[[files]]
+file = "fancymenu_data/buddy/buddy_leveling_ODhiYmRhNDktZGU2YS00NGI3LThkYmUtOGRiNjZkNDMxNWMyLTE3OTY0ODA0OTE3OTM.json"
+hash = "c79892b2e4d4e3d88bf708dd43000ede9759728a1f612d58acc26b7d984f8b50"
+
+[[files]]
+file = "fancymenu_data/buddy/buddy_save_MzFlYjkwNDQtZDU5Yy00YjMyLWI1NWEtYjAzZDJhMTIyZTFkLTE3OTY0NzkxMjc5MTU.json"
+hash = "52f995c441d7b9e40347d51171829641a25b35fa5717dcaaa42443e2a8b779a6"
+
+[[files]]
+file = "fancymenu_data/buddy/buddy_save_N2U3YTYwMzItYjRmMi00YjQxLTk0YmMtY2EwYTVkODk4Mzk4LTE3OTY0ODAwODg0NjU.json"
+hash = "52f995c441d7b9e40347d51171829641a25b35fa5717dcaaa42443e2a8b779a6"
+
+[[files]]
+file = "fancymenu_data/buddy/buddy_save_ODhiYmRhNDktZGU2YS00NGI3LThkYmUtOGRiNjZkNDMxNWMyLTE3OTY0ODA0OTE3OTM.json"
+hash = "52f995c441d7b9e40347d51171829641a25b35fa5717dcaaa42443e2a8b779a6"
+
+[[files]]
+file = "fancymenu_data/dragger_metas.json"
+hash = "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+
+[[files]]
+file = "fancymenu_data/last_world.fmdata"
+hash = "5e23012badac79ff53645c7df7f222bb3ee47f1948d7ee85b1b9c046f16a0905"
+
+[[files]]
 file = "mods/ExecutiveOrders-0.3.6.5-1.21.1-beta.jar"
 hash = "bb13cb6e7c308e31d4768c943226414d50b8ac3c2ed610ac73165d8924fff0df"
 
