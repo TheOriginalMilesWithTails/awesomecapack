@@ -1358,6 +1358,11 @@ hash = "97ba9ade16435cd675916362d53ebee59268e7d2d621f247db4b88d40b1a29a9"
 metafile = true
 
 [[files]]
+file = "mods/easegui.pw.toml"
+hash = "01462556356c13c10793dc407fa603e0cb3f03ba2b2bcc6aea95e1b4ecb907e3"
+metafile = true
+
+[[files]]
 file = "mods/eg_particle_interactions-0.4.1-neoforge-mc1.21.1.jar"
 hash = "caba3b03c2f3d3dc30fbe2979246e14385c6db977f1da44673bbf95dcd0e3652"
 

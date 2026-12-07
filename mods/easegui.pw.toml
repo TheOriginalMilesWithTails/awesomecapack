@@ -1,0 +1,13 @@
+name = "EaseGUI"
+filename = "easegui-neoforge-1.0.0+1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/zS8uflwP/versions/n88LzH1b/easegui-neoforge-1.0.0%2B1.21.1.jar"
+hash-format = "sha512"
+hash = "1b634b228d24b40c4e151d590befda57b6bde25577786fe629d9c0c883e8c6391a586da97d8379dac6a990065e9a2aaa12b83a1c14458eabf3151884e12a303b"
+
+[update]
+[update.modrinth]
+mod-id = "zS8uflwP"
+version = "n88LzH1b"
