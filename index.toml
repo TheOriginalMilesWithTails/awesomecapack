@@ -1266,6 +1266,11 @@ hash = "cde568a867601aaf6b779b6565bf2ed19f127fa1415f8d68f30b25b2dc70de42"
 metafile = true
 
 [[files]]
+file = "mods/create-propulsion-simulated.pw.toml"
+hash = "b577c9af1b50462a1a6ac81c41dc31812df51fafeccfe7a60a8fedf5fe302fba"
+metafile = true
+
+[[files]]
 file = "mods/create-sky.pw.toml"
 hash = "49e7c04c2085f6f7fb5edaba14b9051f687a88a1a285947c8a4551628eca4c6d"
 metafile = true
@@ -1654,6 +1659,11 @@ metafile = true
 [[files]]
 file = "mods/skin-layers-3d.pw.toml"
 hash = "137e875fa7e402193fda0023fbae412d6a4be3e3275e52e6ec37dbb9ee241cb6"
+metafile = true
+
+[[files]]
+file = "mods/smooth-loading-screen.pw.toml"
+hash = "8890b3b3d010c2eaeb61af3ad8552fd8074d48a3a2c0e08f3c2f16d155f84341"
 metafile = true
 
 [[files]]
